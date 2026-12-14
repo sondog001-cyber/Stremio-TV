@@ -1,0 +1,100 @@
+"""Read-only HLS checks. No media saved. Only use reviewed public inputs."""
+import hashlib
+import json
+import os
+import re
+import subprocess
+import time
+from datetime import datetime, timezone
+from urllib.request import urlopen
+from urllib.parse import urljoin
+from build import read
+
+
+def repeated(items, low, high):
+    return any(items[i:i+n] == items[i+n:i+2*n]
+               for n in range(low,high+1) for i in range(len(items)-2*n+1))
+
+
+def playlist(url):
+    for depth in range(3):
+        if not url.startswith("https://"):
+            raise ValueError("non-HTTPS")
+        with urlopen(url, timeout=10) as response:
+            text = response.read(1024*1024).decode().strip()
+            url = response.url
+        if not text.startswith("#EXTM3U") or "#EXT-X-ENDLIST" in text or "#EXT-X-KEY:" in text:
+            raise ValueError("unsupported playlist")
+        links = [urljoin(url,x.strip()) for x in text.splitlines() if x.strip() and not x.startswith("#")]
+        if "#EXT-X-STREAM-INF" in text:
+            url = links[0]
+            continue
+        if len(links)<2 or len(set(links))!=len(links) or "#EXTINF:" not in text:
+            raise ValueError("short or repeated playlist")
+        if not all(x.startswith("https://") for x in links):
+            raise ValueError("insecure segment")
+        with urlopen(links[-2], timeout=10) as segment:
+            if len(segment.read(4096))<188:
+                raise ValueError("empty segment")
+        return links
+    raise ValueError("nested playlist")
+
+
+def decode(url):
+    args = ["ffmpeg","-nostdin","-hide_banner","-xerror","-i",url,"-t","62",
+            "-map","0:v:0","-map","0:a:0","-vf","freezedetect=d=5:n=-50dB,fps=4,scale=96:54",
+            "-ar","8000","-ac","1","-f","framemd5","-"]
+    start = time.monotonic()
+    r = subprocess.run(args, capture_output=True, timeout=100,text=True)
+    elapsed = time.monotonic()-start
+    frames, samples = [], 0
+    for line in r.stdout.splitlines():
+        if line.startswith("#"):
+            continue
+        stream, _, _, duration, _, digest = line.split(",")
+        if int(stream)==0:
+            frames.append(digest.strip())
+        else:
+            samples += int(duration)
+    if r.returncode or len(frames)<240 or samples<480000 or elapsed<60 or elapsed>90:
+        raise ValueError("decoder, duration or continuity failure")
+    if "freeze_start" in r.stderr or repeated(frames,4,40):
+        raise ValueError("freeze or repeating clip")
+    size = re.search(r"Video: .*?\b(\d{2,5}x\d{2,5})\b",r.stderr)
+    return dict(seconds=min(len(frames)/4,samples/8000),resolution=size[1] if size else None)
+
+
+def probe(s, deep):
+    url = s["url"]
+    result = dict(channel=s["channel"], provider=s["provider"], build=os.getenv("GITHUB_RUN_ID","local"),
+                  at=datetime.now(timezone.utc).isoformat(),deep=deep,
+                  fingerprint=hashlib.sha256(url.encode()).hexdigest())
+    try:
+        before = playlist(url)
+        if deep:
+            result.update(decode(url))
+            if playlist(url)[-1] == before[-1]:
+                raise ValueError("stalled playlist")
+        result.update(ok=True)
+    except Exception as exc:
+        code = getattr(exc,"code",None)
+        result.update(ok=False,error=type(exc).__name__,http=code,
+                      status="Runner-blocked" if code in (403,451) and os.getenv("GITHUB_ACTIONS") else "Failed")
+    return result
+
+
+def outages(results):
+    return sorted({r["provider"] for r in results
+                   if len({s["channel"] for s in results if s["provider"]==r["provider"] and not s["ok"]})>=2
+                   and not any(s["ok"] for s in results if s["provider"]==r["provider"])})
+
+
+if __name__=="__main__":
+    import sys
+    disabled = read("disabled_urls")
+    live = {c["id"] for c in read("channels") if c["enabled"]}
+    results = [probe(s,"--deep" in sys.argv) for s in read("sources")
+               if s["authorization"]=="authorized" and s.get("permission_reference")
+               and s["channel"] in live and s.get("identity_verified") is True
+               and s["status"] in ("Qualified","Provisional") and s["url"] and s["url"] not in disabled]
+    print(json.dumps(dict(checked=len(results),results=results,possible_outages=outages(results)),indent=2))

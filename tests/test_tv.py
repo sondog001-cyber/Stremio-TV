@@ -1,0 +1,81 @@
+import unittest
+from tempfile import TemporaryDirectory
+from build import *
+from quality import repeated, outages
+
+NOW=datetime.fromisoformat("2026-12-14T00:00:00+00:00")
+
+
+class TV(unittest.TestCase):
+    def setUp(self):
+        self.c=read("channels")[0]
+        self.s=read("sources")[0]
+        url="https://example.org/live.m3u8"
+        self.s.update(authorization="authorized",status="Qualified",url=url,permission_reference="fixture",
+                      infrastructure="a",identity_verified=True,onn_verified=True,last_success=NOW.isoformat(),
+                      history=[dict(build=n,url=url,channel="wpvi",seconds=60,at=NOW.isoformat(),**{"pass":True})
+                               for n in range(5)])
+
+    def make(self,guides=()):
+        return generate([self.c],[self.s],[],guides,NOW)[0]
+
+    def test_lineup(self):
+        channels=read("channels")
+        self.assertEqual([c["number"] for c in channels],list(range(1,33)))
+        self.assertEqual([sum(c["category"]==k for c in channels) for k in CATEGORIES],[4,10,10,4,3,1])
+        self.assertEqual({s["channel"] for s in read("sources")},{c["id"] for c in channels})
+
+    def test_block(self):
+        for key,value in dict(authorization="unknown",onn_verified=False,identity_verified=False,
+                              status="Runner-blocked",url="https://example.org/replaced",history=[]).items():
+            self.assertFalse(eligible(dict(self.s,**{key:value}),[],NOW))
+        self.assertFalse(eligible(self.s,[],NOW+timedelta(days=2)))
+        self.s["history"][-1]["seconds"]=59
+        self.assertFalse(eligible(self.s,[],NOW))
+
+    def test_controls_and_independence(self):
+        other=dict(self.s,provider="b",url="https://example.net/live")
+        other["history"]=[dict(h,url=other["url"]) for h in self.s["history"]]
+        pick=lambda disabled:choose(self.c,[self.s,other],disabled,NOW)
+        self.assertEqual(pick([]),[self.s])
+        self.assertEqual(pick([self.s["url"]]),[other])
+        other["infrastructure"]="b"
+        self.assertEqual(len(pick([])),2)
+        self.c["enabled"]=False
+        self.assertFalse(pick([]))
+
+    def test_release(self):
+        files=self.make()
+        guard(files,[])
+        self.assertRaises(ValueError,guard,files,["lost"])
+        guard(files,["lost"],["lost"])
+        files["manifest"]["id"]="x"
+        self.assertRaises(ValueError,guard,files,[])
+        self.c["enabled"]=False
+        self.assertRaises(ValueError,guard,self.make(),[])
+
+    def test_epg(self):
+        with TemporaryDirectory() as d:
+            path=Path(d)/"guide.xml"
+            g=dict(authorized=True,channel="wpvi",feed="news",xmltv_id="wpvi-news",
+                   retrieved=NOW.isoformat(),file=str(path))
+            path.write_text('<tv><programme channel="wpvi-news" start="20261213183000 -0500" stop="20261213193000 -0500"><title>Evening</title></programme></tv>')
+            files=self.make([g])
+            self.assertTrue(files["manifest"]["behaviorHints"]["epgProvider"])
+            for day in ("13","14"):
+                row=files["catalog/tv/channels/date=2026-12-"+day]["metasDetailed"][0]
+                self.assertIn("NOW 06:30 PM EST",row["description"])
+                self.assertTrue(row["behaviorHints"]["hasScheduledVideos"])
+            for change in [dict(feed="affiliate"),dict(xmltv_id="national"),dict(retrieved="2026-12-01T00:00:00+00:00")]:
+                self.assertFalse(self.make([dict(g,**change)])["manifest"]["behaviorHints"]["epgProvider"])
+            path.write_text("broken")
+            guard(self.make([g]),[])
+            self.assertFalse(self.make([g])["manifest"]["behaviorHints"]["epgProvider"])
+
+    def test_repeat_and_outage(self):
+        self.assertTrue(repeated(list(range(12))*2,4,40))
+        self.assertFalse(repeated(list(range(248)),4,40))
+        rows=[dict(channel=i,provider="a",ok=False) for i in (1,2)]
+        self.assertEqual(outages(rows),["a"])
+        rows[0]["ok"]=True
+        self.assertFalse(outages(rows))
