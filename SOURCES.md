@@ -10,6 +10,6 @@ Legacy candidate flags indicate only exact base IDs found in December 14 diagnos
 
 ## Phase 2 diagnostic boundary
 
-The [historical comparison](reports/legacy-comparison.md) records leads from previous releases and public lists. The isolated reviewer can measure credential-free references without adding them to the playable registry. Technical results have a separate schema and cannot count toward five-build qualification. A successful decode still needs service and market verification, permission and device evidence. Public playlist listing alone proves none of these.
+The [historical comparison](reports/legacy-comparison.md) records leads from previous releases and public lists. The isolated workflow measured credential-free references without adding them to the playable registry. Its one-off workflow and script are archived in commit 5411a2b and removed from active CI. Technical results have a separate schema and cannot count toward five-build qualification. A successful decode still needs service and market verification, permission and device evidence. Public playlist listing alone proves none of these.
 
 Treat the initial station terms links as research references. The FOX terms result was on a staging host and is not confirmation of the current production terms. Subscription links describe a particular viewing route, not every possible distributor. Review again only on a materially changed endpoint, rights evidence, or a documented validator fix.

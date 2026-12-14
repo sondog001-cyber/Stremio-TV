@@ -1,0 +1,241 @@
+{
+  "hgtv": [
+    {
+      "channel": "hgtv",
+      "host": "tvsen7.aynascope.net",
+      "fingerprint": "ded7dbe4142b30216175206aa5491c782b28042de7a8c47993af298162df7626",
+      "scope": "diagnostic-only",
+      "stage": "playlist",
+      "ok": false,
+      "error": "URLError",
+      "http": null,
+      "run": 49312519212
+    },
+    {
+      "channel": "hgtv",
+      "host": "cache0.wonvt.st",
+      "fingerprint": "e48c78a0d23996baf55d44f34c1e8572a89fd4e9524afd209c024751c51f0618",
+      "scope": "diagnostic-only",
+      "stage": "playlist",
+      "ok": false,
+      "error": "HTTPError",
+      "http": 403,
+      "run": 49312809948
+    }
+  ],
+  "kyw": [
+    {
+      "channel": "kyw",
+      "host": "cbsn-phi.cbsnstream.cbsnews.com",
+      "fingerprint": "d8040e6417088cc466e99bc1384fb33d2d898ec436a32cba044bed30a6aec23f",
+      "scope": "diagnostic-only",
+      "stage": "playlist",
+      "ok": false,
+      "error": "HTTPError",
+      "http": 403,
+      "run": 49312519212
+    },
+    {
+      "channel": "kyw",
+      "host": "phila5bcfb03.airspace-cdn.cbsivideo.com",
+      "fingerprint": "c3a659112b52c2845f28c859c79f5028b883c9a0f1480494ec196bdf4076d338",
+      "scope": "diagnostic-only",
+      "stage": "decode",
+      "ok": false,
+      "error": "decoder, duration or continuity failure",
+      "http": null,
+      "run": 49312809948
+    },
+    {
+      "channel": "kyw",
+      "host": "phila5bcfb03.airspace-cdn.cbsivideo.com",
+      "fingerprint": "c3a659112b52c2845f28c859c79f5028b883c9a0f1480494ec196bdf4076d338",
+      "scope": "diagnostic-only",
+      "stage": "decode",
+      "ok": false,
+      "wall": 90.57,
+      "video": 65.0,
+      "audio": 65.0,
+      "code": 0,
+      "freeze": false,
+      "error": "decoder, duration or continuity failure",
+      "http": null,
+      "run": 49313274438
+    },
+    {
+      "channel": "kyw",
+      "host": "phila5bcfb03.airspace-cdn.cbsivideo.com",
+      "fingerprint": "c3a659112b52c2845f28c859c79f5028b883c9a0f1480494ec196bdf4076d338",
+      "scope": "diagnostic-only",
+      "stage": "decode",
+      "ok": false,
+      "wall": 98.93,
+      "video": 65.0,
+      "audio": 65.0,
+      "code": 0,
+      "freeze": false,
+      "error": "decoder, duration or continuity failure",
+      "http": null,
+      "run": 49313836767
+    }
+  ],
+  "wcau": [
+    {
+      "channel": "wcau",
+      "host": "nbcu-nbcphiladelphianews-firetv.amagi.tv",
+      "fingerprint": "d2ef9eca429cc9bfe16251211c7586debf61caeb20810dd2e897dc9f99ea716d",
+      "scope": "diagnostic-only",
+      "stage": "playlist",
+      "ok": false,
+      "error": "URLError",
+      "http": null,
+      "run": 49312519212
+    }
+  ],
+  "wtxf": [
+    {
+      "channel": "wtxf",
+      "host": "amg00488-foxdigital-fox29philadelphiawtx-vizious-x0v1b.amagi.tv",
+      "fingerprint": "c49a14050d5b4f17228132a0b92ea974fe9634abe180562d30cb50ed8dad9ec4",
+      "scope": "diagnostic-only",
+      "stage": "decode",
+      "ok": false,
+      "error": "decoder, duration or continuity failure",
+      "http": null,
+      "run": 49312519212
+    },
+    {
+      "channel": "wtxf",
+      "host": "amg00488-foxdigital-fox29philadelphiawtx-vizious-x0v1b.amagi.tv",
+      "fingerprint": "c49a14050d5b4f17228132a0b92ea974fe9634abe180562d30cb50ed8dad9ec4",
+      "scope": "diagnostic-only",
+      "stage": "decode",
+      "ok": false,
+      "error": "decoder, duration or continuity failure",
+      "http": null,
+      "run": 49312809948
+    },
+    {
+      "channel": "wtxf",
+      "host": "amg00488-foxdigital-fox29philadelphiawtx-vizious-x0v1b.amagi.tv",
+      "fingerprint": "c49a14050d5b4f17228132a0b92ea974fe9634abe180562d30cb50ed8dad9ec4",
+      "scope": "diagnostic-only",
+      "stage": "decode",
+      "ok": false,
+      "wall": 1.64,
+      "video": 0.5,
+      "audio": 0.02,
+      "code": 234,
+      "freeze": false,
+      "error": "FFmpeg exit 234",
+      "http": null,
+      "run": 49313274438
+    },
+    {
+      "channel": "wtxf",
+      "host": "amg00488-foxdigital-fox29philadelphiawtx-vizious-x0v1b.amagi.tv",
+      "fingerprint": "c49a14050d5b4f17228132a0b92ea974fe9634abe180562d30cb50ed8dad9ec4",
+      "scope": "diagnostic-only",
+      "stage": "decode",
+      "ok": false,
+      "wall": 1.26,
+      "video": 0.5,
+      "audio": 0.02,
+      "code": 234,
+      "freeze": false,
+      "error": "FFmpeg exit 234 (invalid argument)",
+      "http": null,
+      "run": 49313836767
+    }
+  ],
+  "cartoonnetwork": [
+    {
+      "channel": "cartoonnetwork",
+      "host": "turnerlive.warnermediacdn.com",
+      "fingerprint": "ce23a6f317b4579fa03ec867561ff4bf71ed596e277057536f60fc1eb29d9bf8",
+      "scope": "diagnostic-only",
+      "stage": "playlist",
+      "ok": false,
+      "error": "unsupported playlist",
+      "http": null,
+      "run": 49313274438
+    },
+    {
+      "channel": "cartoonnetwork",
+      "host": "turnerlive.warnermediacdn.com",
+      "fingerprint": "ce23a6f317b4579fa03ec867561ff4bf71ed596e277057536f60fc1eb29d9bf8",
+      "scope": "diagnostic-only",
+      "stage": "playlist",
+      "ok": false,
+      "error": "key declaration, review required",
+      "http": null,
+      "run": 49313836767
+    }
+  ],
+  "newsnation": [
+    {
+      "channel": "newsnation",
+      "host": "cc-52950m0v2qv0p.akamaized.net",
+      "fingerprint": "fca2a9bd525fcf41daa073ec216cb36dc232c71b53bb548e7522cba758a7c622",
+      "scope": "diagnostic-only",
+      "stage": "complete",
+      "ok": true,
+      "wall": 80.6,
+      "video": 65.0,
+      "audio": 65.0,
+      "code": 0,
+      "freeze": false,
+      "seconds": 65.0,
+      "resolution": "640x360",
+      "run": 49313274438
+    }
+  ],
+  "tbs": [
+    {
+      "channel": "tbs",
+      "host": "turnerlive.warnermediacdn.com",
+      "fingerprint": "85736b8935820083837dbc1926870809f43b68de7183d631b047372385f57c9e",
+      "scope": "diagnostic-only",
+      "stage": "playlist",
+      "ok": false,
+      "error": "unsupported playlist",
+      "http": null,
+      "run": 49313274438
+    },
+    {
+      "channel": "tbs",
+      "host": "turnerlive.warnermediacdn.com",
+      "fingerprint": "85736b8935820083837dbc1926870809f43b68de7183d631b047372385f57c9e",
+      "scope": "diagnostic-only",
+      "stage": "playlist",
+      "ok": false,
+      "error": "key declaration, review required",
+      "http": null,
+      "run": 49313836767
+    }
+  ],
+  "tnt": [
+    {
+      "channel": "tnt",
+      "host": "turnerlive.warnermediacdn.com",
+      "fingerprint": "cc8719a32a5fde49509f24e4db65039cb3458d12d298c99c7da6e3134e8ece97",
+      "scope": "diagnostic-only",
+      "stage": "playlist",
+      "ok": false,
+      "error": "unsupported playlist",
+      "http": null,
+      "run": 49313274438
+    },
+    {
+      "channel": "tnt",
+      "host": "turnerlive.warnermediacdn.com",
+      "fingerprint": "cc8719a32a5fde49509f24e4db65039cb3458d12d298c99c7da6e3134e8ece97",
+      "scope": "diagnostic-only",
+      "stage": "playlist",
+      "ok": false,
+      "error": "key declaration, review required",
+      "http": null,
+      "run": 49313836767
+    }
+  ]
+}

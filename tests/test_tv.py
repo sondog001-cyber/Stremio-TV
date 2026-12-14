@@ -95,6 +95,9 @@ class TV(unittest.TestCase):
     def test_diagnostics_are_not_qualification(self):
         s=dict(self.s,status="Provisional",technical_review="65s decoded",history=[])
         self.assertFalse(eligible(s,[],NOW))
+        from evidence import apply
+        apply([s],[dict(scope="diagnostic-only",ok=True)])
+        self.assertEqual(s["history"],[])
 
     def test_reject_unverified_transport(self):
         from unittest.mock import patch, MagicMock

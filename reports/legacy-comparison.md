@@ -48,3 +48,16 @@ The 15 downloaded playlist snapshots included [IPTV-org US](https://iptv-org.git
 The city list contained exactly four entries. Fox.us@WTXFTV matched the same Amagi URL as the legacy combined playlist, SHA-256 c49a14050d5b4f17228132a0b92ea974fe9634abe180562d30cb50ed8dad9ec4. PhillyCAM, PHLgovTV and TUTV are outside scope. NBC Philadelphia News on the gist used the same historical Fire TV host. Old MoveOnJoy affiliate mirrors have no new evidence. The CBSNewsPhilly alias resolved to the old CBS CDN. CBS now identifies a different origin in the local page video metadata.
 
 The [6abc live page](https://6abc.com/watch/live/) separates Action News 24/7 from StormTracker and Sky 6 (23387). The latter had a visible HLS reference. Reject it for wrong programming. NBC10 page clip URLs do not establish a continuous news feed. HGTV on AynaScope uses HTTP in IPTV-org, matching the old backup. The HTTPS reference and original TVNow primary were checked separately. No requests used credentials or geographic workarounds.
+
+## Runner checks
+
+- [First pass](https://github.com/sondog001-cyber/Stremio-TV/actions/runs/49312519212) checked archived NBC10, CBS, FOX and HGTV leads. The old CBS endpoint returned 403, the NBC and HGTV HTTPS hosts could not be reached and FOX failed decoding.
+- [Changed inputs](https://github.com/sondog001-cyber/Stremio-TV/actions/runs/49312809948) checked CBS's new publisher origin, the fingerprint of the exact legacy HGTV primary and a verified MPEG-TS input profile for FOX. HGTV returned 403. No blocked endpoint was retried with alternate credentials.
+- [Paced check](https://github.com/sondog001-cyber/Stremio-TV/actions/runs/49313274438) separated audio duration, video duration and real elapsed time. NewsNation passed one 65-second sample at 640×360, with 80.6 seconds elapsed. Confirm full linear programming versus a news product before treating this as an identity match. CBS took 90.57 seconds for 65 seconds of A/V, exceeding the limit. FOX stopped in under two seconds.
+- [Focused recheck](https://github.com/sondog001-cyber/Stremio-TV/actions/runs/49313836767) bounded FFmpeg startup probing and used the highest listed rendition for FOX after native TS confirmation. The same timing limits apply. Turner diagnostics distinguish a key declaration from a finite playlist or invalid response. No key retrieval is attempted on a rejected playlist.
+
+See [per-attempt results](phase2.json) for measurements and failure codes. Separate test runs can disagree. Approval for distribution, programming identity, live device behavior and sustained reliability remain independent gates.
+
+The final check measured CBS at 65 seconds of both audio and video in 98.93 seconds, above the retained 90-second limit. This does not isolate startup delay from buffering. FOX exited with code 234 (invalid argument), 0.5 seconds video and 0.02 seconds audio. The same Amagi URL is not a second backup. TBS, TNT and Cartoon Network each declared a key, so all three were held for review before decoding. A key tag alone does not identify the encryption method or establish DRM.
+
+The local synthetic moving HLS fixture passed with 64.99 seconds of decoded A/V. It verifies the validator path only. No tested source was promoted.

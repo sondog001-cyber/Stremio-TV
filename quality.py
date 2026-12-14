@@ -114,7 +114,9 @@ def probe(s, deep):
     try:
         before = playlist(url)
         if deep:
-            result.update(decode(url))
+            native = (s["channel"]=="wtxf" and result["fingerprint"]==
+                      "c49a14050d5b4f17228132a0b92ea974fe9634abe180562d30cb50ed8dad9ec4")
+            result.update(decode(url, native=native, metrics=result))
             if playlist(url)[-1] == before[-1]:
                 raise ValueError("stalled playlist")
         result.update(ok=True)

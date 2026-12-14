@@ -12,7 +12,8 @@ def apply(sources, reports):
             continue
         fingerprint=hashlib.sha256(s["url"].encode()).hexdigest()
         history=s["history"]
-        for event in sorted(reports,key=lambda e:e["at"]):
+        checks = (e for e in reports if e.get("scope") != "diagnostic-only")
+        for event in sorted(checks,key=lambda e:e["at"]):
             if (event["fingerprint"]!=fingerprint or event["channel"]!=s["channel"]
                     or event["provider"]!=s["provider"] or event["build"]=="local"
                     or any(x["build"]==event["build"] for x in history)

@@ -17,7 +17,8 @@
     "access": "station-player",
     "recheck_on": "Documented direct playback permission or a new authorized distribution route",
     "product": "6abc Philadelphia 24/7",
-    "terms_reference": "https://disneytermsofuse.com/english/"
+    "terms_reference": "https://disneytermsofuse.com/english/",
+    "technical_review": "StormTracker rejected, news URL unresolved"
   },
   {
     "channel": "wcau",
@@ -31,13 +32,14 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "NBC10 Philadelphia News 24/7 · news only, independent playback unverified",
+    "issue": "Fire TV host unavailable. Station player identified, no verified direct feed.",
     "legacy_candidate": false,
     "reviewed": "2026-12-14",
     "access": "station-player",
     "recheck_on": "Documented direct playback permission or a new authorized distribution route",
     "product": "NBC10 Philadelphia News 24/7",
-    "terms_reference": "https://www.nbcuniversal.com/terms/prohibited-actions"
+    "terms_reference": "https://www.nbcuniversal.com/terms/prohibited-actions",
+    "technical_review": "URLError · playlist"
   },
   {
     "channel": "kyw",
@@ -51,13 +53,14 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "CBS News Philadelphia · news only, independent playback unverified",
+    "issue": "Exact programming, independent playback permission and Onn playback unverified",
     "legacy_candidate": false,
     "reviewed": "2026-12-14",
     "access": "station-player",
     "recheck_on": "Documented direct playback permission or a new authorized distribution route",
     "product": "CBS News Philadelphia",
-    "terms_reference": "https://legal.paramount.com/us/en/cbsi/terms-of-use"
+    "terms_reference": "https://legal.paramount.com/us/en/cbsi/terms-of-use",
+    "technical_review": "decoder, duration or continuity failure · decode"
   },
   {
     "channel": "wtxf",
@@ -71,13 +74,14 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "FOX LOCAL Philadelphia · news only, independent playback unverified",
+    "issue": "Exact programming, independent playback permission and Onn playback unverified",
     "legacy_candidate": false,
     "reviewed": "2026-12-14",
     "access": "station-player",
     "recheck_on": "Documented direct playback permission or a new authorized distribution route",
     "product": "FOX LOCAL Philadelphia",
-    "terms_reference": "https://stage.fox29.com/terms-of-service"
+    "terms_reference": "https://stage.fox29.com/terms-of-service",
+    "technical_review": "FFmpeg exit 234 (invalid argument) · decode"
   },
   {
     "channel": "hgtv",
@@ -91,11 +95,12 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Provider sign-in. Legacy TVNow failed latest inspected health check",
+    "issue": "GO requires provider. Served primary 403, HTTPS alternative unreachable. HTTP backup excluded from release.",
     "legacy_candidate": true,
     "reviewed": "2026-12-14",
     "access": "pay-tv",
-    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route",
+    "technical_review": "403 · playlist"
   },
   {
     "channel": "foodnetwork",
@@ -293,7 +298,8 @@
     "legacy_candidate": true,
     "reviewed": "2026-12-14",
     "access": "pay-tv",
-    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route",
+    "technical_review": "key declaration, review required · playlist"
   },
   {
     "channel": "tbs",
@@ -311,7 +317,8 @@
     "legacy_candidate": true,
     "reviewed": "2026-12-14",
     "access": "pay-tv",
-    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route",
+    "technical_review": "key declaration, review required · playlist"
   },
   {
     "channel": "amc",
@@ -505,11 +512,12 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Pay TV route only. No verified direct grant",
+    "issue": "Exact programming, independent playback permission and Onn playback unverified",
     "legacy_candidate": true,
     "reviewed": "2026-12-14",
     "access": "pay-tv",
-    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route",
+    "technical_review": "65.0s A/V · 640x360 · diagnostic pass"
   },
   {
     "channel": "disneychannel",
@@ -563,7 +571,8 @@
     "legacy_candidate": true,
     "reviewed": "2026-12-14",
     "access": "pay-tv",
-    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route",
+    "technical_review": "key declaration, review required · playlist"
   },
   {
     "channel": "nbcsportsphiladelphia",
