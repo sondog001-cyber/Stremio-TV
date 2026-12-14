@@ -1,0 +1,44 @@
+[
+  {
+    "channel": "cnn",
+    "provider": "cache0.wonvt.st",
+    "build": "local",
+    "at": "2026-12-14T15:33:32.407767+00:00",
+    "deep": true,
+    "fingerprint": "e6547bf8f7b60b25884b7908b046be80bcd4f6c177e9f63beea91914636e4cbd",
+    "ok": false,
+    "error": "HTTPError",
+    "http": 403,
+    "status": "Failed"
+  },
+  {
+    "channel": "hgtv",
+    "fingerprint": "e48c78a0d23996baf55d44f34c1e8572a89fd4e9524afd209c024751c51f0618",
+    "ok": false,
+    "previous": 403
+  },
+  {
+    "channel": "history",
+    "provider": "cache0.wonvt.st",
+    "build": "local",
+    "at": "2026-12-14T15:33:32.408486+00:00",
+    "deep": true,
+    "fingerprint": "643e9901e8d0bcd20429770e6b79d945adcabc02f9b9a28a6c92b2d38d8fa547",
+    "ok": false,
+    "error": "HTTPError",
+    "http": 403,
+    "status": "Failed"
+  },
+  {
+    "channel": "nbc-sports-philadelphia",
+    "provider": "cache0.wonvt.st",
+    "build": "local",
+    "at": "2026-12-14T15:33:32.408951+00:00",
+    "deep": true,
+    "fingerprint": "ac5d066dc6152fff6b816ad54b5bc7d8fab5f11bd0a5ee6f575a4a3429b947b4",
+    "ok": false,
+    "error": "HTTPError",
+    "http": 403,
+    "status": "Failed"
+  }
+]
