@@ -1,7 +1,7 @@
 """Read-only catalog overlap audit; never publishes or probes discovered URLs."""
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
@@ -30,6 +30,10 @@ NEWS_ALIASES = {
 }
 AFFILIATE_CODES = {"wpvi": "wpvi", "wcau": "wcau", "kyw": "kyw", "wtxf": "wtxf"}
 QUALITY_VARIANTS = {"sd", "hd", "fhd", "uhd", "4k", "720p", "1080p", "2160p"}
+TIME_VARIANTS = {direction + quality for direction in ("east", "west") for quality in ("", "sd", "hd", "fhd", "uhd")} | {quality + direction for direction in ("east", "west") for quality in ("sd", "hd", "fhd", "uhd")}
+COUNTRY_LABEL = re.compile(r"\s*\(United States\)", re.I)
+STATUS_LABEL = re.compile(r"\s*\[(?:Geo-blocked|Not 24/7)(?:;\s*(?:Geo-blocked|Not 24/7))*\]", re.I)
+TECH_LABEL = re.compile(r"\s*\((?:\d{3,4}p|SD|HD|FHD|UHD|4K)\)\s*$", re.I)
 
 
 def split_id(value):
@@ -43,8 +47,21 @@ def split_id(value):
 
 
 def clean_label(value):
-    # Remove only terminal technical labels, never regional/feed qualifiers.
-    return normalized(re.sub(r"\s*\((?:\d{3,4}p|SD|HD|FHD|UHD|4K)\)\s*$", "", value, flags=re.I))
+    # Only strip recognized technical annotations, never a different network brand.
+    value = COUNTRY_LABEL.sub("", STATUS_LABEL.sub("", value)).strip()
+    return normalized(TECH_LABEL.sub("", value))
+
+
+def label_flags(value):
+    return sorted({flag for marker, flag in (("geo-blocked", "geo_blocked"), ("not 24/7", "not_24_7"))
+                   if marker in value.casefold()})
+
+
+def related_keys(base, name, lookup):
+    # Review-only brand prefixes; avoid short acronyms accidentally matching unrelated words.
+    return {channel for key, ids in lookup.items() if len(key) >= 5
+            and any(v.startswith(key) and v != key for v in (base or "", name))
+            for channel in ids}
 
 
 def affiliate_id(base, variant, label):
@@ -75,7 +92,6 @@ def entries(text):
 
 
 def audit(channels, sources, disabled, retired, catalogs):
-    # Match explicit identities, not fuzzy names or full affiliates as local news.
     lookup = defaultdict(set)
     local = {c["id"] for c in channels if c["enabled"] and c.get("feed") == "news"}
     for c in channels:
@@ -87,32 +103,67 @@ def audit(channels, sources, disabled, retired, catalogs):
     existing = {sha256(s["url"].encode()).hexdigest() for s in sources if s.get("url")}
     blocked = set(retired) | {sha256(u.encode()).hexdigest() for u in disabled if u}
     matches = defaultdict(lambda: defaultdict(set))
-    counts = {}
+    possible = defaultdict(set)
+    counts, rejection_audit, tiers = {}, {}, {}
+    flags = Counter()
     for provider, text in catalogs.items():
         count = 0
+        reasons, classified = Counter(), Counter()
         for tvg, label, digest in entries(text):
             count += 1
             base, variant = split_id(tvg)
-            if base is None or digest in blocked:
-                continue
             name = clean_label(label)
+            flags.update(label_flags(label))
+            if digest in blocked:
+                reasons["disabled_or_retired"] += 1
+                classified["excluded"] += 1
+                continue
+            if base is None:
+                reasons["non_us_or_invalid_id"] += 1
+                classified["tier3"] += 1
+                continue
             affiliate = affiliate_id(base, variant, name)
             if affiliate in local:
                 affiliate_only[affiliate].add(provider)
-                continue
-            if variant and variant not in QUALITY_VARIANTS:
-                # Unknown region/feed variants must not collapse to a base channel.
+                reasons["affiliate_not_news"] += 1
+                classified["tier3"] += 1
                 continue
             by_id = lookup.get(base, set())
             by_name = lookup.get(name, set())
-            if by_id and by_name and by_id != by_name:
-                continue
             keys = by_id | by_name
-            if len(keys) != 1:
+            if len(keys) > 1:
+                reasons["conflicting_identity"] += 1
+                classified["tier2"] += 1
+                for k in keys:
+                    possible[k].add(digest)
                 continue
-            matches[next(iter(keys))][digest].add(provider)
+            if variant in TIME_VARIANTS or (variant and variant not in QUALITY_VARIANTS):
+                # Time-shift and unfamiliar variants are visible but never counted as exact.
+                reasons["time_zone_variant" if variant in TIME_VARIANTS else "unknown_variant"] += 1
+                if keys:
+                    classified["tier2"] += 1
+                    for k in keys:
+                        possible[k].add(digest)
+                else:
+                    classified["tier3"] += 1
+                continue
+            if len(keys) == 1:
+                matches[next(iter(keys))][digest].add(provider)
+                classified["tier1"] += 1
+                continue
+            related = related_keys(base, name, lookup)
+            if related:
+                reasons["related_brand_not_exact"] += 1
+                classified["tier2"] += 1
+                for k in related:
+                    possible[k].add(digest)
+            else:
+                reasons["no_whitelist_identity"] += 1
+                classified["tier3"] += 1
         counts[provider] = count
-    # Counts only; neither upstream URLs nor candidate hashes are published.
+        rejection_audit[provider] = dict(sorted(reasons.items()))
+        tiers[provider] = {key: classified[key] for key in ("tier1", "tier2", "tier3", "excluded")}
+    # Aggregate metadata only. No upstream URLs, candidate hashes or playback instructions.
     rows = []
     for c in channels:
         if not c["enabled"]:
@@ -121,9 +172,12 @@ def audit(channels, sources, disabled, retired, catalogs):
         rows.append(dict(channel=c["id"], name=c["name"], distinct_entries=len(items),
                          existing_entries=sum(k in existing for k in items),
                          unseen_entries=sum(k not in existing for k in items),
+                         review_only_entries=len(possible[c["id"]] - items.keys()),
                          catalogs={p:sum(p in providers for providers in items.values()) for p in catalogs},
                          affiliate_only_catalogs=sorted(affiliate_only[c["id"]])))
-    return dict(catalog_sizes=counts, channels=rows, scope="metadata overlap only; not playback or qualification")
+    return dict(catalog_sizes=counts, channels=rows, tiers=tiers,
+                rejection_audit=rejection_audit, metadata_flags=dict(flags),
+                scope="metadata overlap only; not playback or qualification")
 
 
 def fetch_catalog(url):
