@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0-alpha.1",
+  "channels": {
+    "kyw": "stremiotv_kyw_news",
+    "foodnetwork": "stremiotv_42f753b62be07d",
+    "discoverychannel": "stremiotv_1484a5897eca50",
+    "history": "stremiotv_b6b9d53b8997a8",
+    "animalplanet": "stremiotv_69eb7348cf71af",
+    "nationalgeographic": "stremiotv_f1325fe734eba1",
+    "investigationdiscovery": "stremiotv_bbce4cbc636859",
+    "tnt": "stremiotv_a23d2ba526dc75",
+    "bravo": "stremiotv_32b128e29032c1",
+    "comedycentral": "stremiotv_15056ce88c8836",
+    "paramountnetwork": "stremiotv_ae1b7117ab41f8",
+    "cnn": "stremiotv_9b7386faecc0e1",
+    "newsnation": "stremiotv_0b4745380a56ab",
+    "disneychannel": "stremiotv_94bf3af642e76c"
+  },
+  "urls": {
+    "c3a659112b52c2845f28c859c79f5028b883c9a0f1480494ec196bdf4076d338": "https://phila5bcfb03.airspace-cdn.cbsivideo.com/live/manifest.m3u8",
+    "0ff33b134c68e11b07c70d3b09ddb4ceff22c873eb55d88986785ba21b2ab505": "http://23.237.104.106:8080/USA_FOOD_NETWORK/index.m3u8",
+    "475ada5aeaca43cc2fbc09115671a76480523516c482096aa7698744f921e165": "http://212.5.144.156:8080/foodnetwork/index.m3u8",
+    "08d359f04b608ea100d55a839e8c805f87a84511a87933d8d0bc5686588a9486": "http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8",
+    "ca98bd019307af2d0b101b349e899df67926536641ea383b36a124101ad7cb03": "http://212.5.144.156:8080/discovery/index.m3u8",
+    "c0a33946acf666c0e8e4b92e93d77b223d990db3ef93c7da3f834d37c3274283": "http://212.5.144.156:8080/history/index.m3u8",
+    "b646d593cf862593a530c5d1952ccf7d49d06876a7d868f297ebf959d42724f1": "http://23.237.104.106:8080/USA_ANIMAL_PLANET/index.m3u8",
+    "4c02bb6f4da612980957819cddc692be76f912103d16aa00c30e873cdb611f32": "http://212.5.144.156:8080/natgeo/index.m3u8",
+    "17156115ca0cd5946e58fc64ea32195798a73497240d34c9dfc42d8a91c7c320": "http://212.5.144.156:8080/id/index.m3u8",
+    "fc1e92a15714cc9213d7e2185178bbf09101c063010d26475ccc2f49e9452576": "http://212.5.144.156/tnt/index.m3u8",
+    "f6f949f5530106522d0bc6d07725beb4066a42fe1550ceb8edc29f48bcc3ecd0": "http://41.205.93.154/BRAVO/index.m3u8",
+    "090a24f06dda9f8605cf4f8545a7df1d6d5d063e0b17f55a54195b3079ef6d63": "http://23.237.104.27:8080/USA_COMEDY_CENTRAL/index.m3u8",
+    "dad767d07174a2b21f23434b87d9833ef2198f725904de67bf6c11cff4eeb41c": "http://23.237.104.106:8080/USA_PARAMOUNT_NETWORK/index.m3u8",
+    "23d6ca4f848853d7ac25597a7798229cfec3df4ff093237cda89eef0d7d933f7": "http://212.5.144.156:8080/cnn/index.m3u8",
+    "fca2a9bd525fcf41daa073ec216cb36dc232c71b53bb548e7522cba758a7c622": "https://cc-52950m0v2qv0p.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-52950m0v2qv0p/nntv/national/index.m3u8",
+    "817ab6729240dffd7a9bca256370fcfeb5df75b3d5934bb3cd3483ce8be8746f": "https://nn-nextg.originein.in/nntv/national/master_nnna_nextg.m3u8",
+    "471b797e71f205ab5d3d36cd788fe6a3171c767fa3bbb01fc1efe26671cc4486": "http://185.227.34.179:8080/disney-channel-hd/index.m3u8",
+    "1aaeeb33d7d68de5ff8c39c0b81ea64fed5812c5f9ed44f5261786aec501c342": "http://212.5.144.156/disney/index.m3u8"
+  }
+}
