@@ -10,3 +10,7 @@ References:
 - https://github.com/nexonic-technologies/nexonic-iptv
 
 Known limitations: exact labels can miss aliases and cannot prove that a local news stream equals a full affiliate feed. Counts are not playback results. Existing five-build qualification and client checks remain mandatory. Automatic client-side failover and EPG changes are outside this patch.
+
+## Identity matching revision
+
+Parse country codes before optional quality variants (e.g. `.us@SD`). Unknown region or feed variants are held rather than silently collapsed. Philadelphia news uses explicit brand aliases; a bare station call sign or full affiliate is not treated as the news-only feed. Full affiliate listings are reported separately as catalog names only. Conflicting recognized identities are rejected. The output is still a metadata report; it contains no stream URLs or candidate fingerprints.
