@@ -16,7 +16,7 @@ def repeated(items, low, high):
                for n in range(low,high+1) for i in range(len(items)-2*n+1))
 
 
-def playlist(url):
+def playlist(url, native=False):
     for depth in range(3):
         if not url.startswith("https://"):
             raise ValueError("non-HTTPS")
@@ -34,16 +34,29 @@ def playlist(url):
         if not all(x.startswith("https://") for x in links):
             raise ValueError("insecure segment")
         with urlopen(links[-2], timeout=10) as segment:
-            if len(segment.read(4096))<188:
+            sample=segment.read(4096)
+            if native:
+                host="amg00488-foxdigital-fox29philadelphiawtx-vizious-x0v1b.amagi.tv"
+                from urllib.parse import urlsplit
+                if (not all(urlsplit(x).netloc==host for x in [url,segment.url,*links])
+                        or segment.headers.get_content_type()!="video/mp2t" or len(sample)<565
+                        or any(sample[n]!=0x47 for n in (0,188,376,564))):
+                    raise ValueError("unverified native TS")
+                return links,url
+            if len(sample)<188:
                 raise ValueError("empty segment")
         return links
     raise ValueError("nested playlist")
 
 
-def decode(url):
+def decode(url, native=False):
     args = ["ffmpeg","-nostdin","-hide_banner","-xerror","-i",url,"-t","62",
             "-map","0:v:0","-map","0:a:0","-vf","freezedetect=d=5:n=-50dB,fps=4,scale=96:54",
             "-ar","8000","-ac","1","-f","framemd5","-"]
+    if native:
+        _,media=playlist(url,native=True)
+        i=args.index("-i")
+        args[i:i+2]=["-protocol_whitelist","https,tls,tcp,httpproxy","-extension_picky","0","-i",media]
     start = time.monotonic()
     r = subprocess.run(args, capture_output=True, timeout=100,text=True)
     elapsed = time.monotonic()-start
@@ -56,7 +69,9 @@ def decode(url):
             frames.append(digest.strip())
         else:
             samples += int(duration)
-    if r.returncode or len(frames)<240 or samples<480000 or elapsed<60 or elapsed>90:
+    if r.returncode:
+        raise ValueError("FFmpeg exit "+str(r.returncode))
+    if len(frames)<240 or samples<480000 or elapsed<60 or elapsed>90:
         raise ValueError("decoder, duration or continuity failure")
     if "freeze_start" in r.stderr or repeated(frames,4,40):
         raise ValueError("freeze or repeating clip")

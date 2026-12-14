@@ -28,14 +28,13 @@ def records(obj):
 
 
 def candidates():
-    selected = {("KYW.us","cbsn-phi.cbsnstream.cbsnews.com"):"kyw",
-                ("WCAU.us","nbcu-nbcphiladelphianews-firetv.amagi.tv"):"wcau",
-                ("HGTV.us","tvsen7.aynascope.net"):"hgtv"}
-    for item in records(json.loads(archived("config.json"))):
-        u=urlsplit(item["url"])
-        channel=selected.get((item["tvg_id"],u.hostname))
-        if channel and u.scheme=="https" and not (u.query or u.username or u.password or u.fragment):
-            yield channel,item["url"]
+    from urllib.request import urlopen
+    yield "kyw","https://phila5bcfb03.airspace-cdn.cbsivideo.com/live/manifest.m3u8"
+    legacy="https://sondog001-cyber.github.io/Stremio-TV/stream/tv/stremiotv_a929884382efcf.json"
+    with urlopen(legacy,timeout=15) as page:
+        for row in json.load(page)["streams"]:
+            if sha256(row["url"].encode()).hexdigest()=="e48c78a0d23996baf55d44f34c1e8572a89fd4e9524afd209c024751c51f0618":
+                yield "hgtv",row["url"]
     lines=archived("combined.m3u").splitlines()
     for label,url in zip(lines,lines[1:]):
         if 'tvg-id="Fox.us@WTXFTV"' in label and url.startswith("https://amg00488-foxdigital-fox29philadelphiawtx-vizious-x0v1b.amagi.tv/"):
@@ -49,7 +48,7 @@ def check(pair):
     try:
         before=quality.playlist(url)
         result["stage"]="decode"
-        result.update(quality.decode(url))
+        result.update(quality.decode(url,native=channel=='wtxf'))
         result["stage"]="movement"
         if quality.playlist(url)[-1]==before[-1]:
             raise ValueError("stalled playlist")
@@ -62,7 +61,7 @@ def check(pair):
 
 if __name__=="__main__":
     leads=sorted(set(candidates()))
-    if len(leads)!=4:
+    if len(leads)!=3:
         raise SystemExit("Unexpected archive selection")
     with ThreadPoolExecutor(4) as pool:
         print(json.dumps(list(pool.map(check,leads)),indent=2))
