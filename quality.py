@@ -49,8 +49,8 @@ def playlist(url, native=False):
     raise ValueError("nested playlist")
 
 
-def decode(url, native=False):
-    args = ["ffmpeg","-nostdin","-hide_banner","-xerror","-i",url,"-t","62",
+def decode(url, native=False, metrics=None):
+    args = ["ffmpeg","-nostdin","-hide_banner","-xerror","-re","-i",url,"-t","65",
             "-map","0:v:0","-map","0:a:0","-vf","freezedetect=d=5:n=-50dB,fps=4,scale=96:54",
             "-ar","8000","-ac","1","-f","framemd5","-"]
     if native:
@@ -69,6 +69,9 @@ def decode(url, native=False):
             frames.append(digest.strip())
         else:
             samples += int(duration)
+    if metrics is not None:
+        metrics.update(wall=round(elapsed,2),video=len(frames)/4,audio=round(samples/8000,2),
+                       code=r.returncode,freeze="freeze_start" in r.stderr)
     if r.returncode:
         raise ValueError("FFmpeg exit "+str(r.returncode))
     if len(frames)<240 or samples<480000 or elapsed<60 or elapsed>90:

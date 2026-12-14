@@ -16,25 +16,12 @@ def archived(name):
     return subprocess.check_output(["git","show",ARCHIVE+":"+name], text=True)
 
 
-def records(obj):
-    if isinstance(obj,list):
-        for item in obj:
-            yield from records(item)
-    if isinstance(obj,dict):
-        if obj.get("url") and "tvg_id" in obj:
-            yield obj
-        for item in obj.values():
-            yield from records(item)
-
-
 def candidates():
-    from urllib.request import urlopen
     yield "kyw","https://phila5bcfb03.airspace-cdn.cbsivideo.com/live/manifest.m3u8"
-    legacy="https://sondog001-cyber.github.io/Stremio-TV/stream/tv/stremiotv_a929884382efcf.json"
-    with urlopen(legacy,timeout=15) as page:
-        for row in json.load(page)["streams"]:
-            if sha256(row["url"].encode()).hexdigest()=="e48c78a0d23996baf55d44f34c1e8572a89fd4e9524afd209c024751c51f0618":
-                yield "hgtv",row["url"]
+    yield "tbs",'https://turnerlive.warnermediacdn.com/hls/live/2023172/tbseast/slate/VIDEO_0_3564000.m3u8'
+    yield "tnt",'https://turnerlive.warnermediacdn.com/hls/live/2023168/tnteast/slate/VIDEO_0_3564000.m3u8'
+    yield "newsnation",'https://cc-52950m0v2qv0p.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-52950m0v2qv0p/nntv/national/index.m3u8'
+    yield "cartoonnetwork",'https://turnerlive.warnermediacdn.com/hls/live/2023160/tooneast/noslate/VIDEO_3_1928000.m3u8'
     lines=archived("combined.m3u").splitlines()
     for label,url in zip(lines,lines[1:]):
         if 'tvg-id="Fox.us@WTXFTV"' in label and url.startswith("https://amg00488-foxdigital-fox29philadelphiawtx-vizious-x0v1b.amagi.tv/"):
@@ -48,7 +35,7 @@ def check(pair):
     try:
         before=quality.playlist(url)
         result["stage"]="decode"
-        result.update(quality.decode(url,native=channel=='wtxf'))
+        result.update(quality.decode(url,native=channel=='wtxf',metrics=result))
         result["stage"]="movement"
         if quality.playlist(url)[-1]==before[-1]:
             raise ValueError("stalled playlist")
@@ -61,7 +48,7 @@ def check(pair):
 
 if __name__=="__main__":
     leads=sorted(set(candidates()))
-    if len(leads)!=3:
+    if len(leads)!=6:
         raise SystemExit("Unexpected archive selection")
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(6) as pool:
         print(json.dumps(list(pool.map(check,leads)),indent=2))
