@@ -1,10 +1,11 @@
 name: Check TV 2.0
 on:
   push:
-    branches: [revamp/stremio-tv-2.0-foundation]
+    branches: [maintenance/alpha-health]
   workflow_dispatch:
   schedule:
-    - cron: '21 */2 * * *'
+    - cron: '21 0,6,12,18 * * *'
+    - cron: '21 2,4,8,10,14,16,20,22 * * *'
 permissions:
   contents: read
 concurrency:
@@ -23,20 +24,23 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
       - run: python publish.py
-      - name: Check authorized sources only
+      - name: Check published alpha and strict registry separately
         run: |
           mode=""
-          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || $((10#$(date -u +%H) % 6)) == 0 ]]; then
+          if [[ "${{ github.event.schedule }}" != '21 2,4,8,10,14,16,20,22 * * *' ]]; then
             mode=--deep
             if ! command -v ffmpeg; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
           fi
-          python quality.py $mode | tee health.json
+          python quality.py $mode > registry.json
+          python monitor.py $mode
         shell: bash
       - uses: actions/upload-artifact@v7
+        if: always()
         with:
           name: validation-${{ github.run_id }}
           path: |
             CHANNELS.md
             health.json
+            registry.json
             public/status.json
           retention-days: 30
