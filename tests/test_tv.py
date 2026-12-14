@@ -79,3 +79,15 @@ class TV(unittest.TestCase):
         self.assertEqual(outages(rows),["a"])
         rows[0]["ok"]=True
         self.assertFalse(outages(rows))
+
+    def test_history(self):
+        from evidence import apply
+        import hashlib
+        self.s["history"]=[]
+        e=dict(channel="wpvi",provider=self.s["provider"],at=NOW.isoformat(),deep=True,
+               ok=True,seconds=61,build="123",fingerprint=hashlib.sha256(self.s["url"].encode()).hexdigest())
+        apply([self.s],[e,e])
+        self.assertEqual(len(self.s["history"]),1)
+        apply([self.s],[dict(e,build="124",ok=False,at=(NOW+timedelta(hours=1)).isoformat())])
+        self.assertEqual(self.s["status"],"Failed")
+        self.assertFalse(eligible(self.s,[],NOW))
