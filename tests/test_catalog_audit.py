@@ -74,3 +74,46 @@ class IdentityAliases(unittest.TestCase):
         row = self.rows(fixture(name="CBS News Philadelphia",tvg="ExampleNews.us@SD"))
         self.assertEqual(row["kyw"]["distinct_entries"],0)
         self.assertEqual(row["examplenews"]["distinct_entries"],0)
+
+
+class ClassificationAudit(unittest.TestCase):
+    def setUp(self):
+        self.channels = [dict(id="examplenews", name="Example News", enabled=True, feed="US")]
+
+    def report(self, text, disabled=()):
+        return audit(self.channels, [], disabled, [], {"fixture":text})
+
+    def test_time_zone_variants_review_only(self):
+        for variant in ("East", "West", "HDEast", "EastHD"):
+            report = self.report(fixture(tvg="ExampleNews.us@"+variant))
+            self.assertEqual(report["channels"][0]["distinct_entries"], 0)
+            self.assertEqual(report["channels"][0]["review_only_entries"], 1)
+            self.assertEqual(report["tiers"]["fixture"]["tier2"], 1)
+            self.assertEqual(report["rejection_audit"]["fixture"]["time_zone_variant"], 1)
+
+    def test_unknown_variant_visible(self):
+        report = self.report(fixture(tvg="ExampleNews.us@OtherRegion"))
+        self.assertEqual(report["rejection_audit"]["fixture"]["unknown_variant"], 1)
+        self.assertEqual(report["channels"][0]["review_only_entries"], 1)
+
+    def test_country_and_status_annotations(self):
+        report = self.report(fixture(name="Example News (United States) (720p) [Not 24/7;Geo-blocked]", tvg=""))
+        self.assertEqual(report["channels"][0]["distinct_entries"], 1)
+        self.assertEqual(report["metadata_flags"], {"geo_blocked":1, "not_24_7":1})
+
+    def test_related_brand_never_exact(self):
+        report = self.report(fixture(name="Example News International", tvg="ExampleNewsInternational.us@SD"))
+        self.assertEqual(report["channels"][0]["distinct_entries"], 0)
+        self.assertEqual(report["channels"][0]["review_only_entries"], 1)
+
+    def test_blocked_not_reviewed(self):
+        report = self.report(fixture(tvg="ExampleNews.us@East"), disabled=[URL])
+        self.assertEqual(report["channels"][0]["review_only_entries"], 0)
+        self.assertEqual(report["tiers"]["fixture"]["excluded"], 1)
+
+    def test_accounting_and_no_url(self):
+        report = self.report(fixture(tvg="ExampleNews.ca"))
+        self.assertEqual(sum(report["tiers"]["fixture"].values()), report["catalog_sizes"]["fixture"])
+        self.assertEqual(report["rejection_audit"]["fixture"]["non_us_or_invalid_id"], 1)
+        self.assertNotIn(URL, str(report))
+        self.assertNotIn(sha256(URL.encode()).hexdigest(), str(report))

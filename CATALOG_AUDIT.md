@@ -14,3 +14,7 @@ Known limitations: exact labels can miss aliases and cannot prove that a local n
 ## Identity matching revision
 
 Parse country codes before optional quality variants (e.g. `.us@SD`). Unknown region or feed variants are held rather than silently collapsed. Philadelphia news uses explicit brand aliases; a bare station call sign or full affiliate is not treated as the news-only feed. Full affiliate listings are reported separately as catalog names only. Conflicting recognized identities are rejected. The output is still a metadata report; it contains no stream URLs or candidate fingerprints.
+
+## Three-tier metadata audit
+
+Tier 1 is an exact normalized metadata identity with a recognized quality designation. Tier 2 is review only: a time-zone variant, unfamiliar variant, conflicting identity or related brand. Tier 3 is a nonmatching or separate identity, including full affiliates when the target is news-only. Disabled and retired entries are excluded separately. Recognized country/technical annotations are normalized; geo-blocked and not-24/7 tags are counted as flags, not evidence of accessibility. Per-catalog tier and rejection counters account for all parsed HTTP(S) entries. Review-only counts are deduplicated per target and do not include exact matches. Prefix matching is intentionally conservative and cannot prove identity; related international brands and spin-offs can appear in the review-only count. Reports contain aggregate metadata only. No changes to the production or qualification pipeline.
