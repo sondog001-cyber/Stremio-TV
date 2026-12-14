@@ -3,6 +3,7 @@ import json
 import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import urlopen
@@ -39,17 +40,30 @@ def drift(files):
         return list(filter(None,pool.map(compare,paths)))
 
 
+def host_batches(rows):
+    """Run distinct hosts in parallel while keeping each host sequential."""
+    groups=defaultdict(list)
+    for row in rows:
+        groups[row["provider"]].append(row)
+    return sorted(groups.values(),key=len,reverse=True)
+
+
 def summarize(results):
     if not results:
         raise ValueError("No alpha streams checked")
     channels={}
     for r in results:
         channels.setdefault(r["channel"],{})[r["role"]]=r["ok"]
+    failed=defaultdict(set)
+    for row in results:
+        if not row["ok"]:
+            failed[row["provider"]].add(row["channel"])
     return dict(checked=len(results),passed=sum(r["ok"] for r in results),
                 channels=len(channels),available=sum(any(c.values()) for c in channels.values()),
                 unavailable=[k for k,v in channels.items() if not any(v.values())],
                 backup_only=[k for k,v in channels.items() if not v.get("primary") and v.get("backup")],
-                host_alerts=outages(results))
+                host_alerts=outages(results),
+                shared_failures={k:sorted(v) for k,v in failed.items() if len(v)>1})
 
 
 def main(deep):
@@ -60,7 +74,9 @@ def main(deep):
         r.update(role=s["role"],scope="diagnostic-only",scheme=urlsplit(s["url"]).scheme)
         return r
     with ThreadPoolExecutor(6) as pool:
-        rows=list(pool.map(check,inventory(files)))
+        batches=host_batches(inventory(files))
+        groups=pool.map(lambda batch:[check(s) for s in batch],batches)
+        rows=[row for group in groups for row in group]
     result=summarize(rows)
     result.update(mode="deep" if deep else "playlist and segment",mismatches=mismatches,
                   at=datetime.now(timezone.utc).isoformat(),results=rows)
@@ -72,7 +88,12 @@ def main(deep):
             "---|---|---|---:|---:"]
     for r in rows:
         state="Pass" if r["ok"] else str(r.get("http") or r.get("error"))
-        report.append(f"{r['channel']} | {r['role']} | {state} | {r.get('seconds','—')} | {r.get('longest_gap_s','—')}")
+        if r.get("freeze"):
+            state+=" (freeze)"
+        durations=f"{r['audio']} / {r['video']}" if "audio" in r else "—"
+        report.append(f"{r['channel']} | {r['role']} | {state} | {durations} | {r.get('longest_gap_s','—')}")
+    for host,affected in result["shared_failures"].items():
+        report.extend(["",f"Shared failures on {host} — "+", ".join(affected)])
     for key in ("unavailable","backup_only","host_alerts","mismatches"):
         if result[key]:
             report.extend(["",key.replace("_"," ")+ " — "+", ".join(result[key])])

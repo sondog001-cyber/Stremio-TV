@@ -29,3 +29,14 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(update(history,health,"manual",False),history)
         self.assertEqual(update(history,dict(health,mode="light"),"6",True),history)
         self.assertEqual(update(history,dict(health,mismatches=["manifest"]),"6",True),history)
+
+    def test_partial_shared_failure(self):
+        from monitor import host_batches
+        rows=[dict(channel=k,provider="same",role="primary",ok=k=="c") for k in "abc"]
+        rows.append(dict(channel="b",provider="second",role="backup",ok=True))
+        self.assertEqual([len(batch) for batch in host_batches(rows)],[3,1])
+        summary=summarize(rows)
+        self.assertEqual(summary["shared_failures"],{"same":["a","b"]})
+        self.assertEqual(summary["host_alerts"],[])
+        self.assertEqual(summary["unavailable"],["a"])
+        self.assertEqual(summary["backup_only"],["b"])
