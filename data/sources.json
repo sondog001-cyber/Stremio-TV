@@ -2,7 +2,7 @@
   {
     "channel": "wpvi",
     "provider": "WPVI",
-    "reference": "https://6abc.com/watch/live/23387/",
+    "reference": "https://6abc.com/watch/live/",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -11,13 +11,18 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Station player only, direct use unconfirmed",
-    "legacy_candidate": false
+    "issue": "6abc Philadelphia 24/7 · news only, independent playback unverified",
+    "legacy_candidate": false,
+    "reviewed": "2026-12-14",
+    "access": "station-player",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route",
+    "product": "6abc Philadelphia 24/7",
+    "terms_reference": "https://disneytermsofuse.com/english/"
   },
   {
     "channel": "wcau",
     "provider": "WCAU",
-    "reference": "https://www.nbcphiladelphia.com/on_air_promotion/nbc10-expands-local-coverage-with-2-p-m-newscast/4459233/",
+    "reference": "https://www.nbcphiladelphia.com/watch/",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -26,13 +31,18 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Station player only, direct use unconfirmed",
-    "legacy_candidate": false
+    "issue": "NBC10 Philadelphia News 24/7 · news only, independent playback unverified",
+    "legacy_candidate": false,
+    "reviewed": "2026-12-14",
+    "access": "station-player",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route",
+    "product": "NBC10 Philadelphia News 24/7",
+    "terms_reference": "https://www.nbcuniversal.com/terms/prohibited-actions"
   },
   {
     "channel": "kyw",
     "provider": "KYW",
-    "reference": "https://www.cbsnews.com/live/philadelphia/",
+    "reference": "https://www.cbsnews.com/philadelphia/live/",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -41,8 +51,13 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Station player only, direct use unconfirmed",
-    "legacy_candidate": false
+    "issue": "CBS News Philadelphia · news only, independent playback unverified",
+    "legacy_candidate": false,
+    "reviewed": "2026-12-14",
+    "access": "station-player",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route",
+    "product": "CBS News Philadelphia",
+    "terms_reference": "https://legal.paramount.com/us/en/cbsi/terms-of-use"
   },
   {
     "channel": "wtxf",
@@ -56,13 +71,18 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Station player only, direct use unconfirmed (historical Amagi lead)",
-    "legacy_candidate": false
+    "issue": "FOX LOCAL Philadelphia · news only, independent playback unverified",
+    "legacy_candidate": false,
+    "reviewed": "2026-12-14",
+    "access": "station-player",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route",
+    "product": "FOX LOCAL Philadelphia",
+    "terms_reference": "https://stage.fox29.com/terms-of-service"
   },
   {
     "channel": "hgtv",
-    "provider": "YouTube TV",
-    "reference": "https://support.google.com/youtubetv/thread/408702807?hl=en&msgid=411605878",
+    "provider": "HGTV GO",
+    "reference": "https://apps.apple.com/us/app/hgtv-go-stream-live-tv/id376038666",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -71,13 +91,16 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified (legacy TVNow failed QA)",
-    "legacy_candidate": true
+    "issue": "Provider sign-in. Legacy TVNow failed latest inspected health check",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "foodnetwork",
-    "provider": "YouTube TV",
-    "reference": "https://support.google.com/youtubetv/thread/408702807?hl=en&msgid=411605878",
+    "provider": "Food Network GO",
+    "reference": "https://apps.apple.com/us/app/food-network-go-live-tv/id642410271",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -86,13 +109,16 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "discoverychannel",
-    "provider": "YouTube TV",
-    "reference": "https://support.google.com/youtubetv/thread/408702807?hl=en&msgid=411605878",
+    "provider": "Discovery GO",
+    "reference": "https://apps.apple.com/us/app/discovery-go/id1039067950",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -101,13 +127,16 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "tlc",
-    "provider": "YouTube TV",
-    "reference": "https://support.google.com/youtubetv/thread/408702807?hl=en&msgid=411605878",
+    "provider": "TLC GO",
+    "reference": "https://apps.apple.com/us/app/tlc-go-stream-live-tv/id1101436320",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -116,13 +145,16 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "history",
-    "provider": "Philo",
-    "reference": "https://help.philo.com/channels/",
+    "provider": "HISTORY",
+    "reference": "https://support.history.com/hc/en-us/articles/1500004654261-I-don-t-have-a-TV-package-Can-I-subscribe-directly-to-HISTORY",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -131,13 +163,16 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "animalplanet",
-    "provider": "YouTube TV",
-    "reference": "https://support.google.com/youtubetv/thread/408702807?hl=en&msgid=411605878",
+    "provider": "Animal Planet GO",
+    "reference": "https://apps.apple.com/us/app/animal-planet-go/id1101434093",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -146,8 +181,11 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "nationalgeographic",
@@ -161,13 +199,16 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "travelchannel",
-    "provider": "YouTube TV",
-    "reference": "https://support.google.com/youtubetv/thread/408702807?hl=en&msgid=411605878",
+    "provider": "Travel Channel GO",
+    "reference": "https://apps.apple.com/us/app/travel-channel/id596546023",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -176,13 +217,16 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "hallmarkchannel",
-    "provider": "Philo",
-    "reference": "https://help.philo.com/channels/",
+    "provider": "Hallmark Channel",
+    "reference": "https://www.hallmarkchannel.com//faq",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -191,13 +235,16 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": false
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": false,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "investigationdiscovery",
-    "provider": "Philo",
-    "reference": "https://help.philo.com/channels/",
+    "provider": "ID GO",
+    "reference": "https://apps.apple.com/us/app/id-go-stream-live-tv/id1101436941",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -206,13 +253,16 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "usanetwork",
-    "provider": "YouTube TV",
-    "reference": "https://support.google.com/youtubetv/thread/408702807?hl=en&msgid=411605878",
+    "provider": "USA Network",
+    "reference": "https://help.nbc.com/hc/en-us/articles/360025860314-NBC-and-NBCUniversal-Live-Stream-Availability",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -221,13 +271,16 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": false
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": false,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "tnt",
-    "provider": "YouTube TV",
-    "reference": "https://support.google.com/youtubetv/thread/408702807?hl=en&msgid=411605878",
+    "provider": "Sling",
+    "reference": "https://www.sling.com/pm/homepage",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -236,13 +289,16 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "tbs",
-    "provider": "YouTube TV",
-    "reference": "https://support.google.com/youtubetv/thread/408702807?hl=en&msgid=411605878",
+    "provider": "Sling",
+    "reference": "https://www.sling.com/pm/homepage",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -251,8 +307,11 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "amc",
@@ -266,8 +325,11 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": false
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": false,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "fx",
@@ -281,11 +343,50 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "ae",
+    "provider": "A&E",
+    "reference": "https://support.aetv.com/hc/en-us/articles/216241118-What-TV-providers-support-the-A-E-App",
+    "authorization": "unverified",
+    "url": null,
+    "infrastructure": null,
+    "status": "Provisional",
+    "last_success": null,
+    "history": [],
+    "resolution": null,
+    "format": null,
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": false,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
+  },
+  {
+    "channel": "bravo",
+    "provider": "Bravo",
+    "reference": "https://help.nbc.com/hc/en-us/articles/360025860314-NBC-and-NBCUniversal-Live-Stream-Availability",
+    "authorization": "unverified",
+    "url": null,
+    "infrastructure": null,
+    "status": "Provisional",
+    "last_success": null,
+    "history": [],
+    "resolution": null,
+    "format": null,
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
+  },
+  {
+    "channel": "comedycentral",
     "provider": "Philo",
     "reference": "https://help.philo.com/channels/",
     "authorization": "unverified",
@@ -296,43 +397,16 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": false
-  },
-  {
-    "channel": "bravo",
-    "provider": "YouTube TV",
-    "reference": "https://support.google.com/youtubetv/thread/408702807?hl=en&msgid=411605878",
-    "authorization": "unverified",
-    "url": null,
-    "infrastructure": null,
-    "status": "Provisional",
-    "last_success": null,
-    "history": [],
-    "resolution": null,
-    "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
-  },
-  {
-    "channel": "comedycentral",
-    "provider": "YouTube TV",
-    "reference": "https://support.google.com/youtubetv/thread/408702807?hl=en&msgid=411605878",
-    "authorization": "unverified",
-    "url": null,
-    "infrastructure": null,
-    "status": "Provisional",
-    "last_success": null,
-    "history": [],
-    "resolution": null,
-    "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "paramountnetwork",
-    "provider": "YouTube TV",
-    "reference": "https://support.google.com/youtubetv/thread/408702807?hl=en&msgid=411605878",
+    "provider": "Philo",
+    "reference": "https://help.philo.com/channels/",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -341,8 +415,11 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "fxx",
@@ -356,13 +433,16 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "cnn",
-    "provider": "YouTube TV",
-    "reference": "https://support.google.com/youtubetv/thread/408702807?hl=en&msgid=411605878",
+    "provider": "Sling",
+    "reference": "https://www.sling.com/pm/homepage",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -371,13 +451,16 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "foxnewschannel",
-    "provider": "YouTube TV",
-    "reference": "https://support.google.com/youtubetv/thread/408702807?hl=en&msgid=411605878",
+    "provider": "Fox News Go",
+    "reference": "https://www.foxnews.com/watch/live",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -386,13 +469,16 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "msnow",
     "provider": "YouTube TV",
-    "reference": "https://support.google.com/youtubetv/thread/408702807?hl=en&msgid=411605878",
+    "reference": "https://tv.youtube.com/browse/msnbc-UCB2FjldqDNMAmBZLa8BvFow",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -401,8 +487,11 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "newsnation",
@@ -416,8 +505,11 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "disneychannel",
@@ -431,13 +523,16 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "nickelodeon",
-    "provider": "YouTube TV",
-    "reference": "https://support.google.com/youtubetv/thread/408702807?hl=en&msgid=411605878",
+    "provider": "Philo",
+    "reference": "https://help.philo.com/channels/",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -446,13 +541,16 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "cartoonnetwork",
-    "provider": "YouTube TV",
-    "reference": "https://support.google.com/youtubetv/thread/408702807?hl=en&msgid=411605878",
+    "provider": "Sling",
+    "reference": "https://www.sling.com/pm/homepage",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -461,13 +559,16 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Subscription listing only, no authorized direct feed verified",
-    "legacy_candidate": true
+    "issue": "Pay TV route only. No verified direct grant",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "pay-tv",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   },
   {
     "channel": "nbcsportsphiladelphia",
-    "provider": "NBC Sports",
-    "reference": "https://www.nbcsportsphiladelphia.com/stream/",
+    "provider": "Peacock",
+    "reference": "https://www.nbcsportsphiladelphia.com/news/sports/faq-nbc-sports-philadelphia-peacock/655697/",
     "authorization": "unverified",
     "url": null,
     "infrastructure": null,
@@ -476,7 +577,10 @@
     "history": [],
     "resolution": null,
     "format": null,
-    "issue": "Regional plan and entitlement required",
-    "legacy_candidate": true
+    "issue": "Regional Peacock add-on required for this route",
+    "legacy_candidate": true,
+    "reviewed": "2026-12-14",
+    "access": "regional-plan",
+    "recheck_on": "Documented direct playback permission or a new authorized distribution route"
   }
 ]
