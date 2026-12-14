@@ -13,11 +13,10 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 snapshot.py
+      - run: tar -czf legacy.tgz rollback checksums.json
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: legacy-playback
-          path: |
-            rollback
-            checksums.json
+          path: legacy.tgz
           retention-days: 90
