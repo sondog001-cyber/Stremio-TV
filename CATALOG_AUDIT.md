@@ -1,0 +1,12 @@
+# Catalog discovery audit (2.1 groundwork)
+
+The installed alpha, manifest, channel IDs and pinned release are unchanged. The audit compares the enabled channel whitelist with the documented US catalogs from IPTV-org, Free-TV and Nexonic. It counts exact matches, deduplicates identical URL fingerprints across catalogs, excludes disabled/retired entries and reports overlaps with the existing source registry. It deliberately does not export playback URLs, test unreviewed streams, claim identity or authorization from a matching label, or auto-promote entries.
+
+Run `python catalog_audit.py` to generate catalog-audit.json. The separate GitHub Actions workflow runs every six hours once merged to the default branch. Partial upstream failures are reported, not treated as empty successful catalogs. Review reports against the official broadcaster information before registering any new source through the existing evidence and qualification process. No changes to publish.py, production channel selection, guide or hosting.
+
+References:
+- https://github.com/iptv-org/iptv
+- https://github.com/Free-TV/IPTV
+- https://github.com/nexonic-technologies/nexonic-iptv
+
+Known limitations: exact labels can miss aliases and cannot prove that a local news stream equals a full affiliate feed. Counts are not playback results. Existing five-build qualification and client checks remain mandatory. Automatic client-side failover and EPG changes are outside this patch.
