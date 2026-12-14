@@ -2,12 +2,14 @@ name: Check TV 2.0
 on:
   push:
     branches: [maintenance/alpha-health]
+    paths: [monitor.py, quality.py, trends.py, .github/workflows/check.yml]
   workflow_dispatch:
   schedule:
     - cron: '21 0,6,12,18 * * *'
     - cron: '21 2,4,8,10,14,16,20,22 * * *'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: preview-${{ github.ref }}
   cancel-in-progress: false
@@ -27,13 +29,24 @@ jobs:
       - name: Check published alpha and strict registry separately
         run: |
           mode=""
-          if [[ "${{ github.event.schedule }}" != '21 2,4,8,10,14,16,20,22 * * *' ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "${{ github.event.schedule }}" == '21 0,6,12,18 * * *' ]]; then
             mode=--deep
             if ! command -v ffmpeg; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
           fi
           python quality.py $mode > registry.json
           python monitor.py $mode
         shell: bash
+      - name: Summarize scheduled deep checks
+        if: always() && hashFiles('health.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python trends.py
+      - uses: actions/upload-artifact@v7
+        if: always() && github.event_name == 'schedule' && github.event.schedule == '21 0,6,12,18 * * *' && hashFiles('trend.json') != ''
+        with:
+          name: alpha-trend
+          path: trend.json
+          retention-days: 30
       - uses: actions/upload-artifact@v7
         if: always()
         with:

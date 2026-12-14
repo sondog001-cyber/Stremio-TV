@@ -10,7 +10,6 @@ on:
       - 'data/**'
       - 'logos/**'
       - 'reports/legacy-batch.json'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
   contents: read
