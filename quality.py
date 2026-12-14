@@ -3,7 +3,7 @@ import hashlib
 import json
 import os
 import re
-import subprocess
+from timing import timed_run
 import time
 from datetime import datetime, timezone
 from urllib.request import urlopen
@@ -33,9 +33,10 @@ def best_variant(text, base):
     return max(options)[1]
 
 
-def playlist(url, native=False):
+def playlist(url, native=False, *, diagnostic_http=False):
+    schemes = ("https://","http://") if diagnostic_http else ("https://",)
     for depth in range(3):
-        if not url.startswith("https://"):
+        if not url.startswith(schemes):
             raise ValueError("non-HTTPS")
         with urlopen(url, timeout=10) as response:
             text = response.read(1024*1024).decode().strip()
@@ -52,7 +53,7 @@ def playlist(url, native=False):
             continue
         if len(links)<2 or len(set(links))!=len(links) or "#EXTINF:" not in text:
             raise ValueError("short or repeated playlist")
-        if not all(x.startswith("https://") for x in links):
+        if not all(x.startswith(schemes) for x in links):
             raise ValueError("insecure segment")
         with urlopen(links[-2], timeout=10) as segment:
             sample=segment.read(4096)
@@ -79,7 +80,7 @@ def decode(url, native=False, metrics=None):
         i=args.index("-i")
         args[i:i+2]=["-protocol_whitelist","https,tls,tcp,httpproxy","-extension_picky","0","-i",media]
     start = time.monotonic()
-    r = subprocess.run(args, capture_output=True, timeout=100,text=True)
+    r = timed_run(args,metrics if metrics is not None else {})
     elapsed = time.monotonic()-start
     frames, samples = [], 0
     for line in r.stdout.splitlines():
