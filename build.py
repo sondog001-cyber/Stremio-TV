@@ -1,5 +1,7 @@
 """Generate a clean preview. There are deliberately no deployment permissions."""
 import json
+from hashlib import sha256
+from functools import lru_cache
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -13,9 +15,18 @@ def read(name):
     return json.loads(Path(f"data/{name}.json").read_text())
 
 
+@lru_cache(maxsize=1)
+def retired():
+    return frozenset(read("retired_sha256"))
+
+
+def stopped(url, disabled):
+    return not url or url in disabled or sha256(url.encode()).hexdigest() in retired()
+
+
 def eligible(s, disabled, now):
     url = s.get("url")
-    if not url or url in disabled or s["status"] != "Qualified":
+    if stopped(url,disabled) or s["status"] != "Qualified":
         return False
     u = urlsplit(url)
     if u.scheme != "https" or not u.hostname or u.username is not None or u.query or u.fragment:

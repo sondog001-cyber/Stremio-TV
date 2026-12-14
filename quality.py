@@ -8,7 +8,7 @@ import time
 from datetime import datetime, timezone
 from urllib.request import urlopen
 from urllib.parse import urljoin
-from build import read
+from build import read, stopped
 
 
 def repeated(items, low, high):
@@ -141,5 +141,5 @@ if __name__=="__main__":
     results = [probe(s,"--deep" in sys.argv) for s in read("sources")
                if s["authorization"]=="authorized" and s.get("permission_reference")
                and s["channel"] in live and s.get("identity_verified") is True
-               and s["status"] in ("Qualified","Provisional") and s["url"] and s["url"] not in disabled]
+               and s["status"] in ("Qualified","Provisional") and not stopped(s["url"],disabled)]
     print(json.dumps(dict(checked=len(results),results=results,possible_outages=outages(results)),indent=2))
