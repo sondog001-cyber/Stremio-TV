@@ -1,0 +1,322 @@
+[
+  {
+    "id": "wpvi",
+    "number": 1,
+    "name": "6abc Philadelphia (WPVI)",
+    "category": "Philadelphia Local",
+    "priority": 1,
+    "feed": "news",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "wcau",
+    "number": 2,
+    "name": "NBC10 Philadelphia (WCAU)",
+    "category": "Philadelphia Local",
+    "priority": 1,
+    "feed": "news",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "kyw",
+    "number": 3,
+    "name": "CBS News Philadelphia (KYW)",
+    "category": "Philadelphia Local",
+    "priority": 1,
+    "feed": "news",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "wtxf",
+    "number": 4,
+    "name": "FOX 29 Philadelphia (WTXF)",
+    "category": "Philadelphia Local",
+    "priority": 1,
+    "feed": "news",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "hgtv",
+    "number": 5,
+    "name": "HGTV",
+    "category": "Lifestyle",
+    "priority": 1,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "foodnetwork",
+    "number": 6,
+    "name": "Food Network",
+    "category": "Lifestyle",
+    "priority": 2,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "discoverychannel",
+    "number": 7,
+    "name": "Discovery Channel",
+    "category": "Lifestyle",
+    "priority": 2,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "tlc",
+    "number": 8,
+    "name": "TLC",
+    "category": "Lifestyle",
+    "priority": 2,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "history",
+    "number": 9,
+    "name": "HISTORY",
+    "category": "Lifestyle",
+    "priority": 3,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "animalplanet",
+    "number": 10,
+    "name": "Animal Planet",
+    "category": "Lifestyle",
+    "priority": 3,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "nationalgeographic",
+    "number": 11,
+    "name": "National Geographic",
+    "category": "Lifestyle",
+    "priority": 3,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "travelchannel",
+    "number": 12,
+    "name": "Travel Channel",
+    "category": "Lifestyle",
+    "priority": 3,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "hallmarkchannel",
+    "number": 13,
+    "name": "Hallmark Channel",
+    "category": "Lifestyle",
+    "priority": 3,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "investigationdiscovery",
+    "number": 14,
+    "name": "Investigation Discovery",
+    "category": "Lifestyle",
+    "priority": 3,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "usanetwork",
+    "number": 15,
+    "name": "USA Network",
+    "category": "Entertainment",
+    "priority": 2,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "tnt",
+    "number": 16,
+    "name": "TNT",
+    "category": "Entertainment",
+    "priority": 2,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "tbs",
+    "number": 17,
+    "name": "TBS",
+    "category": "Entertainment",
+    "priority": 3,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "amc",
+    "number": 18,
+    "name": "AMC",
+    "category": "Entertainment",
+    "priority": 2,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "fx",
+    "number": 19,
+    "name": "FX",
+    "category": "Entertainment",
+    "priority": 3,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "ae",
+    "number": 20,
+    "name": "A&E",
+    "category": "Entertainment",
+    "priority": 2,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "bravo",
+    "number": 21,
+    "name": "Bravo",
+    "category": "Entertainment",
+    "priority": 2,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "comedycentral",
+    "number": 22,
+    "name": "Comedy Central",
+    "category": "Entertainment",
+    "priority": 3,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "paramountnetwork",
+    "number": 23,
+    "name": "Paramount Network",
+    "category": "Entertainment",
+    "priority": 3,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "fxx",
+    "number": 24,
+    "name": "FXX",
+    "category": "Entertainment",
+    "priority": 3,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "cnn",
+    "number": 25,
+    "name": "CNN",
+    "category": "National News",
+    "priority": 3,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "foxnewschannel",
+    "number": 26,
+    "name": "Fox News Channel",
+    "category": "National News",
+    "priority": 3,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "msnow",
+    "number": 27,
+    "name": "MS NOW",
+    "category": "National News",
+    "priority": 3,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "newsnation",
+    "number": 28,
+    "name": "NewsNation",
+    "category": "National News",
+    "priority": 3,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "disneychannel",
+    "number": 29,
+    "name": "Disney Channel",
+    "category": "Family",
+    "priority": 3,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "nickelodeon",
+    "number": 30,
+    "name": "Nickelodeon",
+    "category": "Family",
+    "priority": 3,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "cartoonnetwork",
+    "number": 31,
+    "name": "Cartoon Network",
+    "category": "Family",
+    "priority": 3,
+    "feed": "US",
+    "enabled": true,
+    "logo": null
+  },
+  {
+    "id": "nbcsportsphiladelphia",
+    "number": 32,
+    "name": "NBC Sports Philadelphia",
+    "category": "Sports",
+    "priority": 2,
+    "feed": "regional",
+    "enabled": true,
+    "logo": null
+  }
+]

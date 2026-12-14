@@ -1,10 +1,5 @@
-site/
-private-site/
-build.py
-.cache/
 __pycache__/
+site/
+state/
 *.pyc
-private_connectors.json
-private_sources.generated.json
-.DS_Store
-release-audit/
+public/

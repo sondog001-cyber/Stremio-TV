@@ -1,0 +1,42 @@
+name: Check TV 2.0
+on:
+  push:
+    branches: [revamp/stremio-tv-2.0-foundation]
+  workflow_dispatch:
+  schedule:
+    - cron: '21 */2 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - run: python publish.py
+      - name: Check authorized sources only
+        run: |
+          mode=""
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || $((10#$(date -u +%H) % 6)) == 0 ]]; then
+            mode=--deep
+            if ! command -v ffmpeg; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          fi
+          python quality.py $mode | tee health.json
+        shell: bash
+      - uses: actions/upload-artifact@v7
+        with:
+          name: validation-${{ github.run_id }}
+          path: |
+            CHANNELS.md
+            health.json
+            public/status.json
+          retention-days: 30
