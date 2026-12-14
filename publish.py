@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 import shutil
-from build import CATEGORIES, guard, read
+from build import CATEGORIES, guard, read, stopped
 from sample import assemble
 
 BASE = "https://sondog001-cyber.github.io/Stremio-TV/"
@@ -33,10 +33,23 @@ def render():
         for item in [mid,mid+":0:0"]:
             files["stream/tv/"+item]=dict(streams=streams)
         files["meta/tv/"+mid]=dict(meta=meta)
+    # Temporary native playback test. Excluded from qualification and health history.
+    hgtv_url = "https://edge.wedd48c.top/premium382/index.m3u8"
+    if next(c["enabled"] for c in read("channels") if c["id"] == "hgtv") and not stopped(hgtv_url, read("disabled_urls")):
+        mid = "stremiotv_hgtv_direct_test"
+        meta = dict(id=mid, type="tv", name="05 HGTV · Direct Test", genres=["Lifestyle"],
+                    description="Experimental DaddyLive source. Playback is unverified.",
+                    behaviorHints=dict(isLive=True))
+        rows.append(meta)
+        rows.sort(key=lambda row: row["name"])
+        files["meta/tv/"+mid] = dict(meta=meta)
+        for item in (mid, mid+":0:0"):
+            files["stream/tv/"+item] = dict(streams=[dict(name="DaddyLive · Direct Test", url=hgtv_url)])
+        count += 1
     genres = [g for g in CATEGORIES if any(g in m["genres"] for m in rows)]
     files["manifest"]=dict(id="com.stremiotv.philly",name="Stremio TV 2.0",
         description="Philadelphia news and US live television · Alpha test lineup",
-        version=release["version"],resources=["catalog","meta","stream"],types=["tv"],
+        version="2.0.0-alpha.2",resources=["catalog","meta","stream"],types=["tv"],
         idPrefixes=["stremiotv_"],catalogs=[dict(id="channels",type="tv",name="Live TV",
         extra=[dict(name="genre",options=genres)])],behaviorHints=dict(epgProvider=False))
     files[CAT]=dict(metas=rows)
@@ -49,7 +62,7 @@ def render():
             parts=filters+["skip="+str(skip)]
             for order in (parts,parts[::-1]):
                 files[CAT+"/"+("&".join(order))]=dict(metas=subset[skip:])
-    files["status"]=dict(addon_version=release["version"],channels=len(rows),total_streams=count,
+    files["status"]=dict(addon_version="2.0.0-alpha.2",channels=len(rows),total_streams=count,
                          validation_run=batch["run"],stage="alpha")
     guard(files,release["channels"].values())
     return files
