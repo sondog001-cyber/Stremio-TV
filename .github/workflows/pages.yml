@@ -2,6 +2,14 @@ name: Publish Stremio TV 2.0
 on:
   push:
     branches: [main]
+    paths:
+      - 'publish.py'
+      - 'sample.py'
+      - 'build.py'
+      - 'guide.py'
+      - 'data/**'
+      - 'logos/**'
+      - 'reports/legacy-batch.json'
   workflow_dispatch:
 permissions:
   contents: read

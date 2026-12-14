@@ -107,23 +107,23 @@ def decode(url, native=False, metrics=None):
     return dict(seconds=min(len(frames)/4,samples/8000),resolution=size[1] if size else None)
 
 
-def probe(s, deep):
+def probe(s, deep, *, diagnostic_http=False):
     url = s["url"]
     result = dict(channel=s["channel"], provider=s["provider"], build=os.getenv("GITHUB_RUN_ID","local"),
                   at=datetime.now(timezone.utc).isoformat(),deep=deep,
                   fingerprint=hashlib.sha256(url.encode()).hexdigest())
     try:
-        before = playlist(url)
+        before = playlist(url, diagnostic_http=diagnostic_http)
         if deep:
             native = (s["channel"]=="wtxf" and result["fingerprint"]==
                       "c49a14050d5b4f17228132a0b92ea974fe9634abe180562d30cb50ed8dad9ec4")
             result.update(decode(url, native=native, metrics=result))
-            if playlist(url)[-1] == before[-1]:
+            if playlist(url, diagnostic_http=diagnostic_http)[-1] == before[-1]:
                 raise ValueError("stalled playlist")
         result.update(ok=True)
     except Exception as exc:
         code = getattr(exc,"code",None)
-        result.update(ok=False,error=type(exc).__name__,http=code,
+        result.update(ok=False,error=str(exc) if type(exc) is ValueError else type(exc).__name__,http=code,
                       status="Runner-blocked" if code in (403,451) and os.getenv("GITHUB_ACTIONS") else "Failed")
     return result
 
