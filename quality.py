@@ -16,6 +16,23 @@ def repeated(items, low, high):
                for n in range(low,high+1) for i in range(len(items)-2*n+1))
 
 
+def best_variant(text, base):
+    options = []
+    header = None
+    for line in map(str.strip, text.splitlines()):
+        if line.startswith("#EXT-X-STREAM-INF:"):
+            header = line
+        elif header and line and not line.startswith("#"):
+            dims = re.search(r"RESOLUTION=(\d+)x(\d+)", header, re.I)
+            bandwidth = re.search(r"BANDWIDTH=(\d+)", header)
+            score = (int(dims[2]) if dims else 0, int(bandwidth[1]) if bandwidth else 0)
+            options.append((score, urljoin(base,line)))
+            header = None
+    if not options:
+        raise ValueError("no usable variant")
+    return max(options)[1]
+
+
 def playlist(url, native=False):
     for depth in range(3):
         if not url.startswith("https://"):
@@ -23,11 +40,15 @@ def playlist(url, native=False):
         with urlopen(url, timeout=10) as response:
             text = response.read(1024*1024).decode().strip()
             url = response.url
-        if not text.startswith("#EXTM3U") or "#EXT-X-ENDLIST" in text or "#EXT-X-KEY:" in text:
-            raise ValueError("unsupported playlist")
+        if not text.startswith("#EXTM3U"):
+            raise ValueError("non-HLS response")
+        if "#EXT-X-ENDLIST" in text:
+            raise ValueError("finite playlist")
+        if "#EXT-X-KEY:" in text:
+            raise ValueError("key declaration, review required")
         links = [urljoin(url,x.strip()) for x in text.splitlines() if x.strip() and not x.startswith("#")]
         if "#EXT-X-STREAM-INF" in text:
-            url = links[0]
+            url = best_variant(text,url) if native else links[0]
             continue
         if len(links)<2 or len(set(links))!=len(links) or "#EXTINF:" not in text:
             raise ValueError("short or repeated playlist")
@@ -50,9 +71,9 @@ def playlist(url, native=False):
 
 
 def decode(url, native=False, metrics=None):
-    args = ["ffmpeg","-nostdin","-hide_banner","-xerror","-re","-i",url,"-t","65",
+    args = ["ffmpeg","-nostdin","-hide_banner","-xerror","-re","-analyzeduration","3000000","-probesize","3000000","-threads","2","-i",url,"-t","65",
             "-map","0:v:0","-map","0:a:0","-vf","freezedetect=d=5:n=-50dB,fps=4,scale=96:54",
-            "-ar","8000","-ac","1","-f","framemd5","-"]
+            "-threads:v","1","-ar","8000","-ac","1","-f","framemd5","-"]
     if native:
         _,media=playlist(url,native=True)
         i=args.index("-i")
@@ -73,7 +94,10 @@ def decode(url, native=False, metrics=None):
         metrics.update(wall=round(elapsed,2),video=len(frames)/4,audio=round(samples/8000,2),
                        code=r.returncode,freeze="freeze_start" in r.stderr)
     if r.returncode:
-        raise ValueError("FFmpeg exit "+str(r.returncode))
+        reasons = ["non monotonically increasing", "invalid data", "corrupt", "packet mismatch",
+                   "invalid argument", "not found", "forbidden", "timed out", "invalid dts"]
+        cause = next((e for e in reasons if e in r.stderr.lower()), "unclassified")
+        raise ValueError(f"FFmpeg exit {r.returncode} ({cause})")
     if len(frames)<240 or samples<480000 or elapsed<60 or elapsed>90:
         raise ValueError("decoder, duration or continuity failure")
     if "freeze_start" in r.stderr or repeated(frames,4,40):

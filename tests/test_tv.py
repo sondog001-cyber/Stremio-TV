@@ -91,3 +91,27 @@ class TV(unittest.TestCase):
         apply([self.s],[dict(e,build="124",ok=False,at=(NOW+timedelta(hours=1)).isoformat())])
         self.assertEqual(self.s["status"],"Failed")
         self.assertFalse(eligible(self.s,[],NOW))
+
+    def test_diagnostics_are_not_qualification(self):
+        s=dict(self.s,status="Provisional",technical_review="65s decoded",history=[])
+        self.assertFalse(eligible(s,[],NOW))
+
+    def test_reject_unverified_transport(self):
+        from unittest.mock import patch, MagicMock
+        import quality
+        playlist=MagicMock(url="https://example.org/master.m3u8")
+        playlist.read.return_value=b"#EXTM3U\n#EXTINF:2,\na.ts\n#EXTINF:2,\nb.ts\n"
+        segment=MagicMock(url="https://example.org/b.ts")
+        segment.read.return_value=b"x"*1024
+        def response(value):
+            r=MagicMock()
+            r.__enter__.return_value=value
+            return r
+        with patch.object(quality,"urlopen",side_effect=[response(playlist),response(segment)]):
+            self.assertRaisesRegex(ValueError,"unverified native TS",quality.playlist,playlist.url,True)
+
+    def test_highest_verified_native_variant(self):
+        from quality import best_variant
+        master=("#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=200,RESOLUTION=640x360\nlo.m3u8\n"
+                "#EXT-X-STREAM-INF:BANDWIDTH=800,RESOLUTION=1280x720\nhi.m3u8\n")
+        self.assertEqual(best_variant(master,"https://example.org/master.m3u8"),"https://example.org/hi.m3u8")

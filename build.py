@@ -75,7 +75,8 @@ def generate(channels, sources, disabled, guides, now):
         lead = (selected or refs)[0]
         matrix.append([name, str(c["priority"]), f"[{lead['provider']}]({lead['reference']})",
                        "Qualified" if selected else "Held" if lead["status"]=="Qualified" else lead["status"],
-                       str(len(selected)), "Yes" if rows else "—", lead["last_success"] or "—", lead["issue"]])
+                       str(len(selected)), "Yes" if rows else "—", lead["last_success"] or "—",
+                       lead.get("technical_review","—"), lead["issue"]])
         if not selected:
             continue
         mid = "stv2_"+key
@@ -123,7 +124,7 @@ def main():
         p = root/(path+".json")
         p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text(json.dumps(obj,ensure_ascii=False))
-    header = "# Channel feasibility\n\nP1 leads, P2 follows, P3 standard. References document availability only. A dash means no verified data.\n\nChannel | P | Reference | State | Independent qualified | EPG | Last pass | Issue\n---|---|---|---|---|---|---|---\n"
+    header = "# Channel feasibility\n\nP1 leads, P2 follows, P3 standard. References document availability only. A dash means no verified data.\n\nChannel | P | Reference | State | Independent qualified | EPG | Last qualified pass | Technical review | Issue\n---|---|---|---|---|---|---|---|---\n"
     Path("CHANNELS.md").write_text(header+"".join(" | ".join(r)+"\n" for r in rows))
     print(len(rows),"targets,",len(files["catalog/tv/channels"]["metas"]),"eligible")
     if "--check-release" in __import__("sys").argv:

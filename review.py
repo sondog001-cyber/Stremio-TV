@@ -7,6 +7,7 @@ from hashlib import sha256
 import json
 import subprocess
 from urllib.parse import urlsplit
+from build import read
 import quality
 
 ARCHIVE="1facc663ba1d954566ff480cc0b88d5bbf840ade"
@@ -20,7 +21,7 @@ def candidates():
     yield "kyw","https://phila5bcfb03.airspace-cdn.cbsivideo.com/live/manifest.m3u8"
     yield "tbs",'https://turnerlive.warnermediacdn.com/hls/live/2023172/tbseast/slate/VIDEO_0_3564000.m3u8'
     yield "tnt",'https://turnerlive.warnermediacdn.com/hls/live/2023168/tnteast/slate/VIDEO_0_3564000.m3u8'
-    yield "newsnation",'https://cc-52950m0v2qv0p.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-52950m0v2qv0p/nntv/national/index.m3u8'
+    # Prior NewsNation sample passed. Avoid repeating the same check.
     yield "cartoonnetwork",'https://turnerlive.warnermediacdn.com/hls/live/2023160/tooneast/noslate/VIDEO_3_1928000.m3u8'
     lines=archived("combined.m3u").splitlines()
     for label,url in zip(lines,lines[1:]):
@@ -48,7 +49,10 @@ def check(pair):
 
 if __name__=="__main__":
     leads=sorted(set(candidates()))
-    if len(leads)!=6:
+    if len(leads)!=5:
         raise SystemExit("Unexpected archive selection")
+    disabled=set(read("disabled_urls"))
+    enabled={c["id"] for c in read("channels") if c["enabled"]}
+    leads=[(k,u) for k,u in leads if k in enabled and u not in disabled]
     with ThreadPoolExecutor(6) as pool:
         print(json.dumps(list(pool.map(check,leads)),indent=2))

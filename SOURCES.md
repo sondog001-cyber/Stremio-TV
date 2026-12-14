@@ -7,3 +7,9 @@ Verify each provider against its first-party page and terms before adding media.
 Provisional sources can be tested after permission and identity review. A blocked runner warrants investigation, not promotion. Retire known bad URLs, record issue and avoid retesting absent material change. A Failed result pauses use. Qualified needs five distinct recent deep builds for that URL and channel, latest within 24 hours and an Onn pass. Never turn a lightweight check into burn-in credit. Preserve failure evidence separately from promotion. Add the full literal URL to data/disabled_urls.json for an exact stop, or set enabled false for a channel. Rebuild in a fresh directory. Static updates require deployment and clients may cache previous responses.
 
 Legacy candidate flags indicate only exact base IDs found in December 14 diagnostics. Provider references are general research links, not proof of local package carriage. Keep national and East feed identity distinct from West, FAST spin-offs, similarly named movies channels and highlights.
+
+## Phase 2 diagnostic boundary
+
+The [historical comparison](reports/legacy-comparison.md) records leads from previous releases and public lists. The isolated reviewer can measure credential-free references without adding them to the playable registry. Technical results have a separate schema and cannot count toward five-build qualification. A successful decode still needs service and market verification, permission and device evidence. Public playlist listing alone proves none of these.
+
+Treat the initial station terms links as research references. The FOX terms result was on a staging host and is not confirmation of the current production terms. Subscription links describe a particular viewing route, not every possible distributor. Review again only on a materially changed endpoint, rights evidence, or a documented validator fix.
