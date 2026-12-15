@@ -85,13 +85,17 @@ def entries(text):
             attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', parts[0]))
             pending = (attrs.get("tvg-id", ""), attrs.get("tvg-name") or (parts[1] if len(parts)>1 else ""))
         elif line and not line.startswith("#") and pending is not None:
-            parsed = urlsplit(line)
-            if parsed.scheme in ("https", "http") and parsed.hostname and not parsed.username:
-                yield (*pending, sha256(line.encode()).hexdigest())
-            pending = None
+            record, pending = pending, None
+            try:
+                parsed = urlsplit(line)
+                valid = parsed.scheme in ("https", "http") and parsed.hostname and not parsed.username
+            except ValueError:
+                continue
+            if valid:
+                yield (*record, sha256(line.encode()).hexdigest())
 
 
-def audit(channels, sources, disabled, retired, catalogs):
+def audit(channels, sources, disabled, retired, catalogs, *, known_urls=()):
     lookup = defaultdict(set)
     local = {c["id"] for c in channels if c["enabled"] and c.get("feed") == "news"}
     for c in channels:
@@ -101,6 +105,7 @@ def audit(channels, sources, disabled, retired, catalogs):
                 lookup[normalized(label)].add(c["id"])
     affiliate_only = defaultdict(set)
     existing = {sha256(s["url"].encode()).hexdigest() for s in sources if s.get("url")}
+    existing.update(sha256(url.encode()).hexdigest() for url in known_urls if url)
     blocked = set(retired) | {sha256(u.encode()).hexdigest() for u in disabled if u}
     matches = defaultdict(lambda: defaultdict(set))
     possible = defaultdict(set)
@@ -177,6 +182,8 @@ def audit(channels, sources, disabled, retired, catalogs):
                          affiliate_only_catalogs=sorted(affiliate_only[c["id"]])))
     return dict(catalog_sizes=counts, channels=rows, tiers=tiers,
                 rejection_audit=rejection_audit, metadata_flags=dict(flags),
+                catalog_digests={name: sha256(body.encode("utf-8")).hexdigest()
+                                 for name, body in catalogs.items()},
                 scope="metadata overlap only; not playback or qualification")
 
 
@@ -198,7 +205,8 @@ def main():
             catalogs[provider] = text
         except (OSError, ValueError) as exc:
             errors[provider] = type(exc).__name__
-    report = audit(read("channels"), read("sources"), read("disabled_urls"), read("retired_sha256"), catalogs)
+    report = audit(read("channels"), read("sources"), read("disabled_urls"), read("retired_sha256"), catalogs,
+                   known_urls=read("alpha")["urls"].values())
     report.update(at=datetime.now(timezone.utc).isoformat(), errors=errors)
     Path("catalog-audit.json").write_text(json.dumps(report, indent=2)+"\n")
     print(json.dumps(report, indent=2))
