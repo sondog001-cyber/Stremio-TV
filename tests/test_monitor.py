@@ -6,7 +6,8 @@ class MonitorTests(unittest.TestCase):
     def test_coverage(self):
         rows=list(inventory(render()))
         self.assertEqual({r["channel"] for r in rows},set(read("alpha")["channels"]))
-        self.assertEqual(len(rows),render()["status"]["total_streams"]-1)
+        status = render()["status"]
+        self.assertEqual(len(rows),status["total_streams"]-status["experimental_channels"])
         self.assertRaises(ValueError,summarize,[])
 
     def test_fallback(self):

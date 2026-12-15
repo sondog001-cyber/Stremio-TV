@@ -18,7 +18,7 @@ def inventory(files):
     ids = {mid:key for key,mid in read("alpha")["channels"].items()}
     for meta in files[CAT]["metas"]:
         mid = meta["id"]
-        if mid == "stremiotv_hgtv_direct_test":
+        if mid not in ids:
             continue
         for i,stream in enumerate(files["stream/tv/"+mid]["streams"]):
             url = stream["url"]

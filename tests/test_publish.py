@@ -3,6 +3,7 @@ from tempfile import TemporaryDirectory
 from pathlib import Path
 import json
 from publish import write,BASE,CAT
+from build import read
 
 
 class HostedAlpha(unittest.TestCase):
@@ -16,12 +17,14 @@ class HostedAlpha(unittest.TestCase):
             rows=load(CAT)["metas"]
             self.assertEqual(rows,load(CAT+"/skip=0")["metas"])
             self.assertEqual(len(rows),load("status")["channels"])
+            trials = {row["id"] for row in read("alpha_trials")}
+            self.assertEqual(sum(row["id"] in trials for row in rows),load("status")["experimental_channels"])
             count=0
             for row in rows:
                 key=row["id"]
                 self.assertTrue(key.startswith("stremiotv_"))
                 self.assertEqual(load("meta/tv/"+key)["meta"],row)
-                if key != "stremiotv_hgtv_direct_test":
+                if key not in trials:
                     self.assertTrue((root/row["poster"].removeprefix(BASE)).is_file())
                 self.assertIn(row,load(CAT+"/genre="+row["genres"][0])["metas"])
                 links=load("stream/tv/"+key)

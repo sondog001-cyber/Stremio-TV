@@ -1,0 +1,30 @@
+[
+  {
+    "channel": "hgtv",
+    "id": "stremiotv_hgtv_direct_test",
+    "url": "https://tvsen3.aynaott.com/Ge23xfY5/index.m3u8",
+    "label": "AynaOTT (Onair) \u00b7 Direct Test",
+    "description": "AynaOTT source discovered via Onair. Latest 65-second decode passed after an earlier freeze. Onn playback is pending."
+  },
+  {
+    "channel": "tbs",
+    "id": "stremiotv_7da3abeb57f6b2",
+    "url": "https://tvsen6.aynaott.com/tbs/index.m3u8",
+    "label": "AynaOTT \u00b7 432p \u00b7 Direct Test",
+    "description": "65 seconds of audio and video decoded. US feed edition and Onn playback are pending confirmation."
+  },
+  {
+    "channel": "cartoonnetwork",
+    "id": "stremiotv_f1f0e656cfd555",
+    "url": "https://tvsen5.aynaott.com/cartoonnetwork/index.m3u8",
+    "label": "AynaOTT \u00b7 432p \u00b7 Direct Test",
+    "description": "65 seconds of audio and video decoded. US feed edition and Onn playback are pending confirmation."
+  },
+  {
+    "channel": "amc",
+    "id": "stremiotv_7d595fd0f845db",
+    "url": "https://tvsen6.aynaott.com/sdgavberybaeby/index.m3u8",
+    "label": "AynaOTT \u00b7 432p \u00b7 Direct Test",
+    "description": "65 seconds of audio and video decoded. US feed edition and Onn playback are pending confirmation."
+  }
+]

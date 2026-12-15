@@ -7,6 +7,7 @@ from sample import assemble
 
 BASE = "https://sondog001-cyber.github.io/Stremio-TV/"
 CAT = "catalog/tv/channels"
+VERSION = "2.0.0-alpha.4"
 
 
 def render():
@@ -33,23 +34,31 @@ def render():
         for item in [mid,mid+":0:0"]:
             files["stream/tv/"+item]=dict(streams=streams)
         files["meta/tv/"+mid]=dict(meta=meta)
-    # Temporary native playback test. Excluded from qualification and health history.
-    hgtv_url = "https://tvsen3.aynaott.com/Ge23xfY5/index.m3u8"
-    if next(c["enabled"] for c in read("channels") if c["id"] == "hgtv") and not stopped(hgtv_url, read("disabled_urls")):
-        mid = "stremiotv_hgtv_direct_test"
-        meta = dict(id=mid, type="tv", name="05 HGTV · Direct Test", genres=["Lifestyle"],
-                    description="Experimental AynaOTT source discovered via Onair. Sustained playback failed freeze detection.",
+    trials = read("alpha_trials")
+    channels = {row["id"]: row for row in read("channels")}
+    disabled = read("disabled_urls")
+    trial_count = 0
+    for trial in trials:
+        channel = channels[trial["channel"]]
+        url = trial["url"]
+        if not channel["enabled"] or stopped(url, disabled):
+            continue
+        mid = trial["id"]
+        meta = dict(id=mid, type="tv",
+                    name=f'{channel["number"]:02d} {channel["name"]} · Direct Test',
+                    genres=[channel["category"]], description=trial["description"],
                     behaviorHints=dict(isLive=True))
         rows.append(meta)
-        rows.sort(key=lambda row: row["name"])
         files["meta/tv/"+mid] = dict(meta=meta)
         for item in (mid, mid+":0:0"):
-            files["stream/tv/"+item] = dict(streams=[dict(name="AynaOTT (Onair) · Direct Test", url=hgtv_url)])
-        count += 1
+            files["stream/tv/"+item] = dict(streams=[dict(name=trial["label"], url=url)])
+        trial_count += 1
+    rows.sort(key=lambda row: row["name"])
+    count += trial_count
     genres = [g for g in CATEGORIES if any(g in m["genres"] for m in rows)]
     files["manifest"]=dict(id="com.stremiotv.philly",name="Stremio TV 2.0",
         description="Philadelphia news and US live television · Alpha test lineup",
-        version="2.0.0-alpha.3",resources=["catalog","meta","stream"],types=["tv"],
+        version=VERSION,resources=["catalog","meta","stream"],types=["tv"],
         idPrefixes=["stremiotv_"],catalogs=[dict(id="channels",type="tv",name="Live TV",
         extra=[dict(name="genre",options=genres)])],behaviorHints=dict(epgProvider=False))
     files[CAT]=dict(metas=rows)
@@ -62,8 +71,8 @@ def render():
             parts=filters+["skip="+str(skip)]
             for order in (parts,parts[::-1]):
                 files[CAT+"/"+("&".join(order))]=dict(metas=subset[skip:])
-    files["status"]=dict(addon_version="2.0.0-alpha.3",channels=len(rows),total_streams=count,
-                         validation_run=batch["run"],stage="alpha")
+    files["status"]=dict(addon_version=VERSION,channels=len(rows),total_streams=count,
+                         experimental_channels=trial_count,validation_run=batch["run"],stage="alpha")
     guard(files,release["channels"].values())
     return files
 
