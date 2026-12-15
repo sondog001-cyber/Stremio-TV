@@ -18,3 +18,7 @@ Parse country codes before optional quality variants (e.g. `.us@SD`). Unknown re
 ## Three-tier metadata audit
 
 Tier 1 is an exact normalized metadata identity with a recognized quality designation. Tier 2 is review only: a time-zone variant, unfamiliar variant, conflicting identity or related brand. Tier 3 is a nonmatching or separate identity, including full affiliates when the target is news-only. Disabled and retired entries are excluded separately. Recognized country/technical annotations are normalized; geo-blocked and not-24/7 tags are counted as flags, not evidence of accessibility. Per-catalog tier and rejection counters account for all parsed HTTP(S) entries. Review-only counts are deduplicated per target and do not include exact matches. Prefix matching is intentionally conservative and cannot prove identity; related international brands and spin-offs can appear in the review-only count. Reports contain aggregate metadata only. No changes to the production or qualification pipeline.
+
+## Reproduction and known playback links
+
+The report records a SHA-256 digest of the decoded UTF-8 text for each fetched catalog. Together with the repository revision, these fingerprints help distinguish source changes from matcher changes. The exact inputs are transient upstream responses and may change between runs. Known-link counts include both the strict registry and the pinned alpha URL set. Matching a known URL never asserts that playback passed. Malformed URLs are skipped so a broken entry cannot discard an entire catalog.

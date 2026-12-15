@@ -117,3 +117,15 @@ class ClassificationAudit(unittest.TestCase):
         self.assertEqual(report["rejection_audit"]["fixture"]["non_us_or_invalid_id"], 1)
         self.assertNotIn(URL, str(report))
         self.assertNotIn(sha256(URL.encode()).hexdigest(), str(report))
+
+    def test_pinned_alpha_url_is_known(self):
+        text = fixture(tvg="ExampleNews.us")
+        report = audit(self.channels, [], [], [], {"fixture": text}, known_urls=[URL])
+        self.assertEqual(report["channels"][0]["existing_entries"], 1)
+        self.assertEqual(report["channels"][0]["unseen_entries"], 0)
+        self.assertEqual(report["catalog_digests"]["fixture"], sha256(text.encode()).hexdigest())
+
+    def test_malformed_url_does_not_hide_later_entries(self):
+        bad = fixture(tvg="ExampleNews.us").replace(URL, "https://[broken")
+        text = bad + fixture(tvg="ExampleNews.us").split("\n", 1)[1]
+        self.assertEqual(self.report(text)["catalog_sizes"]["fixture"], 1)
