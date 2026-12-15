@@ -26,5 +26,12 @@
     "url": "https://tvsen6.aynaott.com/sdgavberybaeby/index.m3u8",
     "label": "AynaOTT \u00b7 432p \u00b7 Direct Test",
     "description": "65 seconds of audio and video decoded. US feed edition and Onn playback are pending confirmation."
+  },
+  {
+    "channel": "wtxf",
+    "id": "stremiotv_41df719b57e2e2",
+    "url": "https://amg00488-foxdigital-fox29philadelphiawtx-vizious-x0v1b.amagi.tv/playlist/amg00488-foxdigital-fox29philadelphiawtx-vizious/playlist.m3u8",
+    "label": "FOX LOCAL \u00b7 Direct Test",
+    "description": "FOX 29 Philadelphia local news. The latest FFmpeg test decoded 65 seconds of 1080p audio and video after intermittent failures. Onn playback is pending."
   }
 ]
