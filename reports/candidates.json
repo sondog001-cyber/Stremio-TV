@@ -13,6 +13,17 @@
       "result": "timeout",
       "spaced_retries_used": 1,
       "revisit": "Only after evidence of changed endpoint, access, source behavior or validator."
+    },
+    {
+      "channel": "tlc",
+      "provider": "d1g8wgjurz8via.cloudfront.net",
+      "source": "https://github.com/hotwheelz3000/usa-tv-next/tree/66a2cb831fa872152f63cee1b9b663cf865f347a",
+      "source_revision": "66a2cb831fa872152f63cee1b9b663cf865f347a",
+      "fingerprint": "64e6c7610b1f8c8f3dbfd91011ded98ccaaa23bc581bad1d814be934cecc5490",
+      "tested_on": "2026-12-16",
+      "stage": "DASH manifest",
+      "result": "HTTP 503 before media validation. US edition unknown. Same URL in mkampus/usa-tv-next-msnbc.",
+      "revisit": "Changed endpoint or evidence of restored public access."
     }
   ]
 }
