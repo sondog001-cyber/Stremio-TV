@@ -1,0 +1,18 @@
+{
+  "candidates": [],
+  "held": [
+    {
+      "channel": "nickelodeon",
+      "provider": "tvsen7.aynascope.net",
+      "source": "https://gist.github.com/dzhafar777-ai/2bc403291f95dbee9bb29a4a41735312",
+      "source_revision_sha256": "5010f5a7fc399c729634aefc994507e6e7c90387a35d072a47f9e2c539d6c479",
+      "fingerprint": "8a939b25ab24a496e79077a8448685cd169a92dc22751c868dff3f14db98acbd",
+      "stage": "playlist",
+      "first_test_date": "2026-12-16",
+      "tested_at": "2026-12-16T15:01:48Z",
+      "result": "timeout",
+      "spaced_retries_used": 1,
+      "revisit": "Only after evidence of changed endpoint, access, source behavior or validator."
+    }
+  ]
+}
