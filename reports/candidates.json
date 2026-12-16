@@ -1,5 +1,119 @@
 {
-  "candidates": [],
+  "candidates": [
+    {
+      "channel": "travelchannel",
+      "provider": "tvsen3.aynaott.com",
+      "source": "https://gitlab.com/doms9/iptv/-/blob/default/M3U8/base.m3u8",
+      "source_revision_git_blob": "a9bc3bea96a7f94f9f0dd420c97cf8af7d564bb6",
+      "fingerprint": "8ec026afade48d0eeebaa87a0fd7e734aa1d048427f512a4298cbc842bf34fd3",
+      "tested_at": "2026-12-16T21:58:40.505257+00:00",
+      "stage": "candidate",
+      "result": "Freeze in both short and sustained checks. Travel branding visible.",
+      "revisit": "Changed source behavior or new playback evidence.",
+      "deep_check": {
+        "first_progress_s": 18.0,
+        "progress_span_s": 64.02,
+        "longest_gap_s": 5.5,
+        "wall": 82.45,
+        "video": 65.0,
+        "audio": 60.01,
+        "code": 0,
+        "freeze": true
+      },
+      "short_with_frame": {
+        "first_progress_s": 26.78,
+        "progress_span_s": 3.0,
+        "longest_gap_s": 0.5,
+        "wall": 34.92,
+        "video": 15.0,
+        "audio": 10.0,
+        "code": 0,
+        "freeze": true
+      }
+    },
+    {
+      "channel": "tlc",
+      "provider": "tvsen6.aynaott.com",
+      "source": "https://gitlab.com/doms9/iptv/-/blob/default/M3U8/base.m3u8",
+      "source_revision_git_blob": "a9bc3bea96a7f94f9f0dd420c97cf8af7d564bb6",
+      "fingerprint": "a38d8eaadc9c9260d3b4b479750effe5e623c101f01cd10165c7658b8d640ae0",
+      "tested_at": "2026-12-16T21:58:40.504461+00:00",
+      "stage": "experimental",
+      "result": "14s+ A/V pass. Long check reached 64.44 seconds of audio. US edition unconfirmed.",
+      "revisit": "Check US programming and sustained stability after viewer feedback or changed source evidence.",
+      "deep_check": {
+        "first_progress_s": 18.43,
+        "progress_span_s": 64.02,
+        "longest_gap_s": 1.0,
+        "wall": 82.65,
+        "video": 65.0,
+        "audio": 64.44,
+        "code": 0,
+        "freeze": false
+      },
+      "short_with_frame": {
+        "first_progress_s": 23.96,
+        "progress_span_s": 8.0,
+        "longest_gap_s": 0.5,
+        "wall": 32.11,
+        "video": 15.0,
+        "audio": 15.0,
+        "code": 0,
+        "freeze": false
+      },
+      "short_check": {
+        "first_progress_s": 30.8,
+        "progress_span_s": 14.01,
+        "longest_gap_s": 1.0,
+        "wall": 45.01,
+        "video": 15.0,
+        "audio": 14.43,
+        "code": 0,
+        "freeze": false
+      }
+    },
+    {
+      "channel": "usanetwork",
+      "provider": "tvsen7.aynaott.com",
+      "source": "https://gitlab.com/doms9/iptv/-/blob/default/M3U8/base.m3u8",
+      "source_revision_git_blob": "a9bc3bea96a7f94f9f0dd420c97cf8af7d564bb6",
+      "fingerprint": "41c07fc4eed026caa0eaa63acae8b13d1667409bd2eb013670694685ddfe62f2",
+      "tested_at": "2026-12-16T21:58:40.504963+00:00",
+      "stage": "experimental",
+      "result": "14s+ A/V pass. USA logo visible. Freeze in long check.",
+      "revisit": "Check US programming and sustained stability after viewer feedback or changed source evidence.",
+      "deep_check": {
+        "first_progress_s": 15.97,
+        "progress_span_s": 64.02,
+        "longest_gap_s": 5.5,
+        "wall": 85.17,
+        "video": 65.0,
+        "audio": 60.01,
+        "code": 0,
+        "freeze": true
+      },
+      "short_with_frame": {
+        "first_progress_s": 23.01,
+        "progress_span_s": 8.0,
+        "longest_gap_s": 0.5,
+        "wall": 31.76,
+        "video": 15.0,
+        "audio": 15.0,
+        "code": 0,
+        "freeze": false
+      },
+      "short_check": {
+        "first_progress_s": 30.34,
+        "progress_span_s": 14.0,
+        "longest_gap_s": 1.0,
+        "wall": 45.11,
+        "video": 15.0,
+        "audio": 15.0,
+        "code": 0,
+        "freeze": false
+      }
+    }
+  ],
   "held": [
     {
       "channel": "nickelodeon",
@@ -35,6 +149,24 @@
       "stage": "playlist",
       "result": "HTTP 503 before media validation. Channel identity unconfirmed.",
       "revisit": "Changed endpoint or evidence of restored public access."
+    }
+  ],
+  "controls_2026_12_16": [
+    {
+      "channel": "hgtv",
+      "fingerprint": "b76b965b6871b2169b8ffe86d0e4c26315adecb7e3e430c86f805a9424d0b6d9",
+      "audio": 50,
+      "video": 65,
+      "freeze": true,
+      "ok": false
+    },
+    {
+      "channel": "amc",
+      "fingerprint": "8604c815d8d557b9496bb4b69b2f2f2f250261fd507bfe678e7683cfae7dd843",
+      "audio": 65,
+      "video": 65,
+      "freeze": false,
+      "ok": true
     }
   ]
 }

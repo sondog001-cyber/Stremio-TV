@@ -33,5 +33,19 @@
     "url": "https://amg00488-foxdigital-fox29philadelphiawtx-vizious-x0v1b.amagi.tv/playlist/amg00488-foxdigital-fox29philadelphiawtx-vizious/playlist.m3u8",
     "label": "FOX LOCAL \u00b7 Direct Test",
     "description": "FOX 29 Philadelphia local news. The latest FFmpeg test decoded 65 seconds of 1080p audio and video after intermittent failures. Onn playback is pending."
+  },
+  {
+    "channel": "tlc",
+    "id": "stremiotv_baa30b4ea1f6ce",
+    "url": "https://tvsen6.aynaott.com/tlc_hd/index.m3u8",
+    "label": "Experimental \u00b7 AynaOTT \u00b7 US edition pending",
+    "description": "Experimental \u00b7 US edition pending. Long check reached 64.44 seconds of audio. US edition unconfirmed. Onn untested."
+  },
+  {
+    "channel": "usanetwork",
+    "id": "stremiotv_d9b754121e4be1",
+    "url": "https://tvsen7.aynaott.com/USA/index.m3u8",
+    "label": "Experimental \u00b7 AynaOTT \u00b7 US edition pending",
+    "description": "Experimental \u00b7 US edition pending. USA logo visible. Freeze in long check. Onn untested."
   }
 ]
