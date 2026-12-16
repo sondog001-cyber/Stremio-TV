@@ -24,6 +24,17 @@
       "stage": "DASH manifest",
       "result": "HTTP 503 before media validation. US edition unknown. Same URL in mkampus/usa-tv-next-msnbc.",
       "revisit": "Changed endpoint or evidence of restored public access."
+    },
+    {
+      "channel": "foxnewschannel",
+      "provider": "1111296894.rsc.cdn77.org",
+      "source": "https://gist.github.com/dema501/63a1225f963905cfe8ebbdec2bb5e44e",
+      "source_revision_sha256": "5349c40bedf8468c8550f99df7a3ac8c44fe6d35a91364dd53b1fe5e8341d281",
+      "fingerprint": "d7d5235a56ad8954437bf78497d24a642104c2a15c33f8f05a6569c9fa6dd609",
+      "tested_on": "2026-12-16",
+      "stage": "playlist",
+      "result": "HTTP 503 before media validation. Channel identity unconfirmed.",
+      "revisit": "Changed endpoint or evidence of restored public access."
     }
   ]
 }
