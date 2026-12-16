@@ -1,0 +1,21 @@
+{
+  "manual_tests": [
+    {
+      "channel": "tlc",
+      "provider": "d1g8wgjurz8via.cloudfront.net",
+      "source": "https://github.com/hotwheelz3000/usa-tv-next/tree/66a2cb831fa872152f63cee1b9b663cf865f347a",
+      "source_revision": "66a2cb831fa872152f63cee1b9b663cf865f347a",
+      "fingerprint": "64e6c7610b1f8c8f3dbfd91011ded98ccaaa23bc581bad1d814be934cecc5490",
+      "tested_on": "2026-12-16",
+      "stage": "DASH manifest",
+      "result": "HTTP 503 before media validation. US edition unknown. Same URL in mkampus/usa-tv-next-msnbc.",
+      "revisit": "Changed endpoint or evidence of restored public access.",
+      "url": "https://d1g8wgjurz8via.cloudfront.net/bpk-tv/Tlc2/default/manifest.mpd",
+      "queued_on": "2026-12-16",
+      "status": "awaiting viewer feedback",
+      "tier": null,
+      "check": "Try only the plain HTTPS URL in a DASH-capable player. Record device, player, audio/video progress, TLC branding and US programming clues. Stop on access restrictions.",
+      "controls": "HGTV and AMC returned HLS playlists on December 16. This does not establish DASH availability or explain the 503. No automatic retry."
+    }
+  ]
+}
