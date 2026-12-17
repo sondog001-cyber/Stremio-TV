@@ -188,6 +188,28 @@
         "wall": 84.17
       },
       "revisit": "Only with changed programming evidence supporting US FX and improved continuity or a distinct eligible endpoint."
+    },
+    {
+      "source": "https://github.com/iu-parvej/live-tv-playlist/blob/229ec40271b725cff1071d6bd6bae328fa4cfa06/output/playlist_multiserver.m3u",
+      "source_revision": "229ec40271b725cff1071d6bd6bae328fa4cfa06",
+      "channel": "nickelodeon",
+      "provider": "tvsen7.aynaott.com",
+      "fingerprint": "8d64e53cf105c89308deaf9f4f6058b092db0154f1f4d4d8c48eb2fbcff292de",
+      "tested_at": "2026-12-17T03:03:15.709663+00:00",
+      "stage": "preliminary media check",
+      "result": "HTTP 403 for separately listed HTTPS AynaOTT endpoint. Same path as exhausted AynaScope HTTP timeout. Source ID Nickelodeon.in. No direct playback evidence.",
+      "revisit": "Only with changed public access and plausible US edition evidence. No further timeout retry."
+    },
+    {
+      "source": "https://github.com/iu-parvej/live-tv-playlist/blob/229ec40271b725cff1071d6bd6bae328fa4cfa06/output/playlist_multiserver.m3u",
+      "source_revision": "229ec40271b725cff1071d6bd6bae328fa4cfa06",
+      "channel": "travelchannel",
+      "provider": "streams2.sofast.tv",
+      "fingerprint": "dd61b4abba113cf2cb5a2bc48148e54a76007f20c3ecb1c54ee1394e2052e3fb",
+      "tested_on": "2026-12-16",
+      "stage": "identity screening",
+      "result": "Travel Channel HD listing matches 4K Travel TV in the iptv-org stream index. Skipped before probing.",
+      "revisit": "Only with corrected identity evidence."
     }
   ],
   "controls_2026_12_16": [
