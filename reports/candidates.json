@@ -168,6 +168,26 @@
       "stage": "playlist",
       "result": "HTTP 503 before media validation. Channel identity unconfirmed.",
       "revisit": "Changed endpoint or evidence of restored public access."
+    },
+    {
+      "channel": "fx",
+      "provider": "tvsen3.aynaott.com",
+      "source": "https://github.com/tunnabri-ops/bdstreamhub-admin/blob/75f7b13e908163b85910e41a4b17d82947e60994/channels.m3u",
+      "source_revision": "75f7b13e908163b85910e41a4b17d82947e60994",
+      "fingerprint": "ad2ca33808fe03091872f0634f9f3e0a0a72ec6f8c9fd94093ffd1f57348983f",
+      "tested_at": "2026-12-17T01:05:27.378604+00:00",
+      "stage": "identity and sustained decode",
+      "result": "FX logo with Spanish program overlay and Spanish-language promo. Likely foreign edition. No audio language tag. Freeze detected and audio short of 65s. No trial.",
+      "deep_check": {
+        "audio": 59.97,
+        "video": 70,
+        "freeze": true,
+        "code": 0,
+        "progress_span_s": 69.03,
+        "longest_gap_s": 5.5,
+        "wall": 84.17
+      },
+      "revisit": "Only with changed programming evidence supporting US FX and improved continuity or a distinct eligible endpoint."
     }
   ],
   "controls_2026_12_16": [
