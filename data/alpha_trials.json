@@ -38,14 +38,14 @@
     "channel": "tlc",
     "id": "stremiotv_baa30b4ea1f6ce",
     "url": "https://tvsen6.aynaott.com/tlc_hd/index.m3u8",
-    "label": "Experimental \u00b7 AynaOTT \u00b7 US edition pending",
-    "description": "Experimental \u00b7 US edition pending. Long check reached 64.44 seconds of audio. US edition unconfirmed. Onn untested."
+    "label": "Experimental \u00b7 AynaOTT \u00b7 US TLC",
+    "description": "Experimental \u00b7 US programming confirmed. Two 70-second A/V checks passed. Onn untested."
   },
   {
     "channel": "usanetwork",
     "id": "stremiotv_d9b754121e4be1",
     "url": "https://tvsen7.aynaott.com/USA/index.m3u8",
     "label": "Experimental \u00b7 AynaOTT \u00b7 US edition pending",
-    "description": "Experimental \u00b7 US edition pending. USA logo visible. Freeze in long check. Onn untested."
+    "description": "Experimental \u00b7 US edition pending. Short test passed. Both longer checks froze. Onn untested."
   }
 ]

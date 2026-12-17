@@ -38,9 +38,9 @@
       "source_revision_git_blob": "a9bc3bea96a7f94f9f0dd420c97cf8af7d564bb6",
       "fingerprint": "a38d8eaadc9c9260d3b4b479750effe5e623c101f01cd10165c7658b8d640ae0",
       "tested_at": "2026-12-16T21:58:40.504461+00:00",
-      "stage": "experimental",
-      "result": "70 seconds of advancing audio and video without freezes on December 16. TLC logo and Untold Stories of the ER promo visible. US edition unconfirmed. Remains Experimental.",
-      "revisit": "Confirm US programming and collect device feedback separately.",
+      "stage": "verified",
+      "result": "US programming and sustained direct playback verified. Two 70s passes. Hosted as an experimental trial pending separate production qualification.",
+      "revisit": "Monitor reliability and collect separate device feedback.",
       "deep_check": {
         "first_progress_s": 18.43,
         "progress_span_s": 64.02,
@@ -89,7 +89,27 @@
         "seconds": 70,
         "resolution": "768x432",
         "ok": true
-      }
+      },
+      "latest_check": {
+        "channel": "tlc",
+        "provider": "tvsen6.aynaott.com",
+        "build": "local",
+        "at": "2026-12-17T23:05:47.668840+00:00",
+        "deep": true,
+        "fingerprint": "a38d8eaadc9c9260d3b4b479750effe5e623c101f01cd10165c7658b8d640ae0",
+        "first_progress_s": 15.97,
+        "progress_span_s": 69.02,
+        "longest_gap_s": 1.0,
+        "wall": 85.17,
+        "video": 70.0,
+        "audio": 70.0,
+        "code": 0,
+        "freeze": false,
+        "seconds": 70.0,
+        "resolution": "768x432",
+        "ok": true
+      },
+      "identity": "TLC logo, My Big Fat Fabulous Life graphic and Whitney at a medical appointment match the US HD guide for Dec 17 at 6 PM Eastern (The Doctor Says It\u2019s Juicy). Dec 16 TLC promo for Untold Stories of the ER at 9 PM also matched the US schedule."
     },
     {
       "channel": "usanetwork",
@@ -99,8 +119,8 @@
       "fingerprint": "41c07fc4eed026caa0eaa63acae8b13d1667409bd2eb013670694685ddfe62f2",
       "tested_at": "2026-12-16T21:58:40.504963+00:00",
       "stage": "experimental",
-      "result": "14s+ A/V pass. USA logo visible. Freeze in long check.",
-      "revisit": "Check US programming and sustained stability after viewer feedback or changed source evidence.",
+      "result": "Short A/V pass. Both long checks froze, most recently 54.93s audio in 70s video. Intermittent playback. No sustained verification.",
+      "revisit": "Look for independent replacement. Check device feedback or material source changes before probing again.",
       "deep_check": {
         "first_progress_s": 15.97,
         "progress_span_s": 64.02,
@@ -130,7 +150,28 @@
         "audio": 15,
         "code": 0,
         "freeze": false
-      }
+      },
+      "latest_check": {
+        "channel": "usanetwork",
+        "provider": "tvsen7.aynaott.com",
+        "build": "local",
+        "at": "2026-12-17T23:05:47.667827+00:00",
+        "deep": true,
+        "fingerprint": "41c07fc4eed026caa0eaa63acae8b13d1667409bd2eb013670694685ddfe62f2",
+        "first_progress_s": 15.31,
+        "progress_span_s": 69.02,
+        "longest_gap_s": 5.5,
+        "wall": 84.59,
+        "video": 70.0,
+        "audio": 54.93,
+        "code": 0,
+        "freeze": true,
+        "ok": false,
+        "error": "decoder, duration or continuity failure",
+        "http": null,
+        "status": "Failed"
+      },
+      "identity": "USA logo, 10/9c promo and police drama consistent with US guide for SVU at 6 PM Eastern. Exact episode unconfirmed."
     }
   ],
   "held": [
@@ -270,5 +311,32 @@
       "resolution": "768x432",
       "ok": true
     }
-  ]
+  ],
+  "guide_2026_12_17": {
+    "source": "https://github.com/doms9/iptv/blob/68e31340698eec7a66cc7fc40dd82b3a901dc8c8/M3U8/TV.xml",
+    "sha256": "d06ee357fc7646e42f4c925913cc6e107efcb9effc24e927f2c0ab1ce6843171",
+    "channels": [
+      "TLC.HD.(US).us2",
+      "USA.Network.HD.us2"
+    ]
+  },
+  "monitor_2026_12_17": {
+    "run": 50171007239,
+    "passed_base_channels": 8,
+    "checked_base_channels": 14,
+    "no_passing_option": [
+      "history",
+      "tnt",
+      "cnn",
+      "paramountnetwork",
+      "comedycentral",
+      "bravo"
+    ],
+    "shared_host_failures": [
+      "history",
+      "tnt",
+      "cnn"
+    ],
+    "scope": "Single deep check of base lineup only. No device conclusions."
+  }
 }
