@@ -210,6 +210,28 @@
       "stage": "identity screening",
       "result": "Travel Channel HD listing matches 4K Travel TV in the iptv-org stream index. Skipped before probing.",
       "revisit": "Only with corrected identity evidence."
+    },
+    {
+      "channel": "travelchannel",
+      "provider": "raw.githubusercontent.com",
+      "source": "https://github.com/rizadi/iptvott/blob/main/README.md",
+      "source_revision_sha256": "f8257576640f334b018c3705fce2f3f2cd1254ea73830eb9ba182a9fc152bca2",
+      "fingerprint": "a3051da18a1a15954be48c9884bdb8eae600e19f25cdd2dbed7073e3c517d94f",
+      "tested_on": "2026-12-16",
+      "stage": "playlist",
+      "result": "GitHub-hosted Trvl Channel (L) pointer returned 404: Not Found with no media playlist.",
+      "revisit": "Changed endpoint or evidence that the referenced playlist was restored."
+    },
+    {
+      "channel": "nickelodeon",
+      "provider": "ddftztnzt6o79.cloudfront.net",
+      "source": "https://github.com/soelist/iptv/blob/master/README.md",
+      "source_revision_sha256": "ab126e9ea0dbed02a4445964e180ac48b54b4e69ab0bb254218a5faceee4122d",
+      "fingerprint": "4566bc934e8365c9cfcdaaddaec815f1434c92ba891e48d139a839fcdee50157",
+      "tested_on": "2026-12-16",
+      "stage": "identity screening",
+      "result": "Nickelodeon and OKTO on 5 use the same oktoctv URL. Two other playlist snapshots label it Okto Singapore. Excluded before probing.",
+      "revisit": "Changed endpoint or credible evidence of US Nickelodeon programming."
     }
   ],
   "controls_2026_12_16": [
