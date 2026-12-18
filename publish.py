@@ -7,7 +7,7 @@ from sample import assemble
 
 BASE = "https://sondog001-cyber.github.io/Stremio-TV/"
 CAT = "catalog/tv/channels"
-VERSION = "2.0.0-alpha.7"
+VERSION = "2.0.0-alpha.8"
 
 
 def render():

@@ -172,6 +172,61 @@
         "status": "Failed"
       },
       "identity": "USA logo, 10/9c promo and police drama consistent with US guide for SVU at 6 PM Eastern. Exact episode unconfirmed."
+    },
+    {
+      "channel": "tbs",
+      "provider": "tvsen6.aynaott.com",
+      "source": "https://github.com/sondog001-cyber/Stremio-TV/blob/ca9b2a50589d9175366d08e19cce711c373357d6/data/alpha_trials.json",
+      "source_revision_sha256": "3c57acc595f373e77c4020e6dbcade9a4cb5f762b1f49cefabd58b3b0a3e9166",
+      "fingerprint": "19ec9ae53c691aed8306d3ef781277f69d502fdefea92dcd6d4b89a862a88dc6",
+      "tested_at": "2026-12-18T22:57:50.842321+00:00",
+      "stage": "experimental",
+      "result": "Freeze after prior pass. Only ads sampled. US edition pending.",
+      "revisit": "New playback evidence or changed endpoint.",
+      "id": "stremiotv_7da3abeb57f6b2",
+      "iphone": "Prior viewer pass",
+      "onn": "untested",
+      "deep_check": {
+        "first_progress_s": 14.12,
+        "progress_span_s": 69.02,
+        "longest_gap_s": 1.0,
+        "wall": 83.34,
+        "video": 70.0,
+        "audio": 69.91,
+        "code": 0,
+        "freeze": true,
+        "ok": false,
+        "error": "freeze or repeating clip",
+        "http": null,
+        "status": "Failed"
+      }
+    },
+    {
+      "channel": "amc",
+      "provider": "tvsen6.aynaott.com",
+      "source": "https://gitlab.com/doms9/iptv/-/raw/default/M3U8/base.m3u8",
+      "source_revision_sha256": "053ff8a7f9e4fc9bf082f6a3737fc43bb4cbc501c81f312a7869295b02defb15",
+      "fingerprint": "e03986375baccee4e4fdcc2fbbf51dc3f48ae0fe936e78f5592fb8d3a93cf224",
+      "tested_at": "2026-12-18T22:59:03.726192+00:00",
+      "stage": "verified",
+      "result": "AMC logo, end of Uncle Buck and The Wizard of Oz next promo matched US guide at 22:59 UTC. 70 s A/V pass. Hosted as Experimental.",
+      "revisit": "Production criteria and device checks pending.",
+      "id": "stremiotv_7d595fd0f845db",
+      "iphone": "untested",
+      "onn": "untested",
+      "deep_check": {
+        "first_progress_s": 13.45,
+        "progress_span_s": 69.02,
+        "longest_gap_s": 1.0,
+        "wall": 82.68,
+        "video": 70.0,
+        "audio": 70.0,
+        "code": 0,
+        "freeze": false,
+        "seconds": 70.0,
+        "resolution": "768x432",
+        "ok": true
+      }
     }
   ],
   "held": [
@@ -273,6 +328,56 @@
       "stage": "identity screening",
       "result": "Nickelodeon and OKTO on 5 use the same oktoctv URL. Two other playlist snapshots label it Okto Singapore. Excluded before probing.",
       "revisit": "Changed endpoint or credible evidence of US Nickelodeon programming."
+    },
+    {
+      "channel": "amc",
+      "provider": "tvsen6.aynaott.com",
+      "source": "https://github.com/sondog001-cyber/Stremio-TV/blob/ca9b2a50589d9175366d08e19cce711c373357d6/data/alpha_trials.json",
+      "source_revision_sha256": "3c57acc595f373e77c4020e6dbcade9a4cb5f762b1f49cefabd58b3b0a3e9166",
+      "fingerprint": "8604c815d8d557b9496bb4b69b2f2f2f250261fd507bfe678e7683cfae7dd843",
+      "tested_at": "2026-12-18T22:57:50.843363+00:00",
+      "stage": "held",
+      "result": "HTTP 404 in project probe and separate HTTP check. Withdrawn.",
+      "revisit": "Keep disabled. Seek a new URL.",
+      "id": "stremiotv_7d595fd0f845db",
+      "iphone": "Prior viewer pass",
+      "onn": "untested"
+    },
+    {
+      "channel": "cartoonnetwork",
+      "provider": "tvsen5.aynaott.com",
+      "source": "https://github.com/sondog001-cyber/Stremio-TV/blob/ca9b2a50589d9175366d08e19cce711c373357d6/data/alpha_trials.json",
+      "source_revision_sha256": "3c57acc595f373e77c4020e6dbcade9a4cb5f762b1f49cefabd58b3b0a3e9166",
+      "fingerprint": "b5704c575038e563cd95cbeab06a297e89d2256e96b95566b49f1395521f2eb9",
+      "tested_at": "2026-12-18T22:57:50.842970+00:00",
+      "stage": "held",
+      "result": "HTTP 404 in project probe and separate HTTP check. Withdrawn.",
+      "revisit": "Keep disabled. Seek a new URL.",
+      "id": "stremiotv_f1f0e656cfd555",
+      "iphone": "Prior viewer pass",
+      "onn": "untested"
+    },
+    {
+      "channel": "cartoonnetwork",
+      "provider": "tvsen5.aynaott.com",
+      "source": "https://raw.githubusercontent.com/tunnabri-ops/bdstreamhub-admin/92fb97d962ddb8230c0cd976db8054b86190ef2b/channels.m3u",
+      "source_revision_sha256": "92bbe0b881c19a646509d10ba7d92766d3de455c86b247b9a9c40706c747e300",
+      "fingerprint": "c597aba69a7db3ed480f06bdae728e8e4080a93cf247a3eaf69a3fd974032942",
+      "tested_at": "2026-12-18T22:59:03.725133+00:00",
+      "stage": "held",
+      "result": "HTTP 404",
+      "revisit": "Material endpoint or access change only."
+    },
+    {
+      "channel": "amc",
+      "provider": "tvsen6.aynaott.com",
+      "source": "https://raw.githubusercontent.com/tunnabri-ops/bdstreamhub-admin/92fb97d962ddb8230c0cd976db8054b86190ef2b/channels.m3u",
+      "source_revision_sha256": "92bbe0b881c19a646509d10ba7d92766d3de455c86b247b9a9c40706c747e300",
+      "fingerprint": "730fa19f2a2e4e5b79fee41502ce473e64f050f36e5f4535381ca4814c9449b0",
+      "tested_at": "2026-12-18T22:59:03.725756+00:00",
+      "stage": "held",
+      "result": "HTTP 404",
+      "revisit": "Material endpoint or access change only."
     }
   ],
   "controls_2026_12_16": [
@@ -338,5 +443,35 @@
       "cnn"
     ],
     "scope": "Single deep check of base lineup only. No device conclusions."
+  },
+  "guide_2026_12_18": {
+    "source": "https://github.com/doms9/iptv/blob/6bdd75437432bd6ac8970d3f4e4d91a694266805/M3U8/TV.xml",
+    "sha256": "442a87d24251469e6dae401924a8b28ef807caeb6e51e85d208fe7c3271bf8dd",
+    "channels": [
+      "AMC.HD.us2"
+    ]
+  },
+  "monitor_2026_12_18": {
+    "deep_runs": [
+      50233788839,
+      50300698651,
+      50399266978
+    ],
+    "latest_passed_base_channels": 11,
+    "checked_base_channels": 14,
+    "latest_passing_links": 15,
+    "checked_links": 18,
+    "failed_all_three": [
+      "animalplanet",
+      "comedycentral"
+    ],
+    "failed_two": [
+      "tnt"
+    ],
+    "lightweight_control": {
+      "run": 50383628675,
+      "passed": 14
+    },
+    "scope": "Base channels only. No device conclusions."
   }
 }

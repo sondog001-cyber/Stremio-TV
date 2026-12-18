@@ -10,8 +10,8 @@
     "channel": "tbs",
     "id": "stremiotv_7da3abeb57f6b2",
     "url": "https://tvsen6.aynaott.com/tbs/index.m3u8",
-    "label": "AynaOTT \u00b7 432p \u00b7 Direct Test",
-    "description": "65 seconds of audio and video decoded. US feed edition and Onn playback are pending confirmation."
+    "label": "Experimental \u00b7 AynaOTT \u00b7 US edition pending",
+    "description": "Experimental \u00b7 Earlier 65-second pass. Freeze detected on December 18. US edition and Onn playback pending."
   },
   {
     "channel": "cartoonnetwork",
@@ -23,9 +23,9 @@
   {
     "channel": "amc",
     "id": "stremiotv_7d595fd0f845db",
-    "url": "https://tvsen6.aynaott.com/sdgavberybaeby/index.m3u8",
-    "label": "AynaOTT \u00b7 432p \u00b7 Direct Test",
-    "description": "65 seconds of audio and video decoded. US feed edition and Onn playback are pending confirmation."
+    "url": "https://tvsen6.aynaott.com/sdgavberybaebyASDDFsgf/index.m3u8",
+    "label": "Experimental \u00b7 AynaOTT \u00b7 US AMC",
+    "description": "Experimental \u00b7 US schedule and AMC branding confirmed. Replacement passed 70 seconds of audio and video. iPhone and Onn checks pending for this URL."
   },
   {
     "channel": "wtxf",
