@@ -227,6 +227,118 @@
         "resolution": "768x432",
         "ok": true
       }
+    },
+    {
+      "channel": "hgtv",
+      "provider": "tvsen3.aynaott.com",
+      "id": "stremiotv_hgtv_direct_test",
+      "source": "https://github.com/sondog001-cyber/Stremio-TV/blob/3ad2eaf1648cb92c1851001d62d486f7aef81da4/data/alpha_trials.json",
+      "source_revision_sha256": "d56fa7a44f2ba956609353aae3a98af1e096f3dc20a88eee7a824a9fff09d119",
+      "fingerprint": "b76b965b6871b2169b8ffe86d0e4c26315adecb7e3e430c86f805a9424d0b6d9",
+      "tested_at": "2026-12-19T23:04:12.703722+00:00",
+      "stage": "experimental",
+      "iphone": "Prior viewer pass, duration unspecified",
+      "onn": "untested",
+      "deep_check": {
+        "channel": "hgtv",
+        "provider": "tvsen3.aynaott.com",
+        "build": "local",
+        "at": "2026-12-19T23:04:12.703722+00:00",
+        "deep": true,
+        "fingerprint": "b76b965b6871b2169b8ffe86d0e4c26315adecb7e3e430c86f805a9424d0b6d9",
+        "first_progress_s": 15.33,
+        "progress_span_s": 69.02,
+        "longest_gap_s": 5.5,
+        "wall": 89.49,
+        "video": 70.0,
+        "audio": 59.99,
+        "code": 0,
+        "freeze": true,
+        "ok": false,
+        "error": "decoder, duration or continuity failure",
+        "http": null,
+        "status": "Failed"
+      },
+      "prior_pass": "reports/coverage-2026-12-15.md",
+      "revisit": "New direct source, material behavior change or viewer evidence. Preserve trial while intermittent.",
+      "result": "HGTV branding and House Hunters with a Plano suburb wish list match Dallas-area US guide. December 15 passed 65 s. December 19 froze with 59.99 s audio in 70 s video. Intermittent."
+    },
+    {
+      "channel": "wtxf",
+      "provider": "amg00488-foxdigital-fox29philadelphiawtx-vizious-x0v1b.amagi.tv",
+      "id": "stremiotv_41df719b57e2e2",
+      "source": "https://github.com/sondog001-cyber/Stremio-TV/blob/3ad2eaf1648cb92c1851001d62d486f7aef81da4/data/alpha_trials.json",
+      "source_revision_sha256": "d56fa7a44f2ba956609353aae3a98af1e096f3dc20a88eee7a824a9fff09d119",
+      "fingerprint": "c49a14050d5b4f17228132a0b92ea974fe9634abe180562d30cb50ed8dad9ec4",
+      "tested_at": "2026-12-19T23:04:12.704783+00:00",
+      "stage": "experimental",
+      "iphone": "Prior viewer pass, duration unspecified",
+      "onn": "untested",
+      "deep_check": {
+        "channel": "wtxf",
+        "provider": "amg00488-foxdigital-fox29philadelphiawtx-vizious-x0v1b.amagi.tv",
+        "build": "local",
+        "at": "2026-12-19T23:04:12.704783+00:00",
+        "deep": true,
+        "fingerprint": "c49a14050d5b4f17228132a0b92ea974fe9634abe180562d30cb50ed8dad9ec4",
+        "first_progress_s": 16.37,
+        "progress_span_s": 0.0,
+        "longest_gap_s": 0,
+        "wall": 16.42,
+        "video": 1.0,
+        "audio": 0.02,
+        "code": 234,
+        "freeze": false,
+        "ok": false,
+        "error": "FFmpeg exit 234 (invalid argument)",
+        "http": null,
+        "status": "Failed"
+      },
+      "prior_pass": "reports/coverage-2026-12-15.md",
+      "revisit": "New direct source, material behavior change or viewer evidence. Preserve trial while intermittent.",
+      "standard_diagnostic": {
+        "channel": "wtxf",
+        "provider": "amg00488-foxdigital-fox29philadelphiawtx-vizious-x0v1b.amagi.tv",
+        "build": "local",
+        "at": "2026-12-19T23:05:21.807622+00:00",
+        "deep": true,
+        "fingerprint": "c49a14050d5b4f17228132a0b92ea974fe9634abe180562d30cb50ed8dad9ec4",
+        "first_progress_s": 21.54,
+        "progress_span_s": 0.0,
+        "longest_gap_s": 0,
+        "wall": 21.57,
+        "video": 1.0,
+        "audio": 0.02,
+        "code": 234,
+        "freeze": false,
+        "ok": false,
+        "error": "FFmpeg exit 234 (invalid argument)",
+        "http": null,
+        "status": "Failed",
+        "detail": "Non-monotonic DTS in framemd5 PCM output at 8 kHz (48 to 32)."
+      },
+      "diagnostic_check": {
+        "channel": "wtxf",
+        "provider": "amg00488-foxdigital-fox29philadelphiawtx-vizious-x0v1b.amagi.tv",
+        "build": "local",
+        "at": "2026-12-19T23:06:37.784666+00:00",
+        "deep": true,
+        "fingerprint": "c49a14050d5b4f17228132a0b92ea974fe9634abe180562d30cb50ed8dad9ec4",
+        "first_progress_s": 15.61,
+        "progress_span_s": 68.74,
+        "longest_gap_s": 7.5,
+        "sample_rate": 48000,
+        "wall": 84.38,
+        "video": 70.0,
+        "audio": 69.99,
+        "code": 0,
+        "freeze": false,
+        "seconds": 69.99466666666666,
+        "resolution": "1920x1080",
+        "ok": true
+      },
+      "diagnostic_method": "Same approved variant and -xerror, frame digests, progress and freeze checks. Preserve native audio rate and layout instead of resampling to 8 kHz mono. Calculate audio seconds at measured PCM rate. No timestamp rewriting.",
+      "result": "FOX LOCAL Philadelphia branding and local weather with Independence Mall and King of Prussia cameras. Direct frame sampling advanced despite initial A/V exit 234. Native 48 kHz passed 69.99 s audio and 70 s video without freeze, but progress paused 7.5 s. Hold verification pending steadier progress. Prior 65-second pass remains historical."
     }
   ],
   "held": [
@@ -473,5 +585,42 @@
       "passed": 14
     },
     "scope": "Base channels only. No device conclusions."
+  },
+  "guide_2026_12_19": {
+    "source": "https://github.com/doms9/iptv/blob/09ee4fe71eff91010b7b6e9e31928336c38c2aec/M3U8/TV.xml",
+    "sha256": "a166745410888a87a8e5518b1f5419f6b8b6378903560db231b883997d3e893d",
+    "channels": [
+      "Home.and.Garden.Television.HD.us2"
+    ],
+    "programme": "23:00 UTC House Hunters \u2014 Keys to the Castle (Dallas area)"
+  },
+  "monitor_2026_12_19": {
+    "deep_runs": [
+      50449040634,
+      50487845090,
+      50542068645
+    ],
+    "passed_base_channels": [
+      7,
+      10,
+      8
+    ],
+    "checked_base_channels": 14,
+    "failed_all_three": [
+      "tnt",
+      "cnn"
+    ],
+    "passed_all_three_after_previous_failures": [
+      "animalplanet"
+    ],
+    "latest_no_passing_option": [
+      "history",
+      "nationalgeographic",
+      "tnt",
+      "cnn",
+      "paramountnetwork",
+      "comedycentral"
+    ],
+    "scope": "Standard monitor thresholds only. CNN timed out twice and froze once. TNT froze three times. Other passing channels in each job. No device or edition conclusions."
   }
 }

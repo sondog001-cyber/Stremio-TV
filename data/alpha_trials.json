@@ -3,8 +3,8 @@
     "channel": "hgtv",
     "id": "stremiotv_hgtv_direct_test",
     "url": "https://tvsen3.aynaott.com/Ge23xfY5/index.m3u8",
-    "label": "AynaOTT (Onair) \u00b7 Direct Test",
-    "description": "AynaOTT source discovered via Onair. Latest 65-second decode passed after an earlier freeze. Onn playback is pending."
+    "label": "Experimental \u00b7 HGTV US \u00b7 AynaOTT",
+    "description": "US programming confirmed. Earlier 65-second pass and iPhone playback reported. December 19 check froze and decoded only 60 s of audio in 70 s. Onn untested."
   },
   {
     "channel": "tbs",
@@ -31,8 +31,8 @@
     "channel": "wtxf",
     "id": "stremiotv_41df719b57e2e2",
     "url": "https://amg00488-foxdigital-fox29philadelphiawtx-vizious-x0v1b.amagi.tv/playlist/amg00488-foxdigital-fox29philadelphiawtx-vizious/playlist.m3u8",
-    "label": "FOX LOCAL \u00b7 Direct Test",
-    "description": "FOX 29 Philadelphia local news. The latest FFmpeg test decoded 65 seconds of 1080p audio and video after intermittent failures. Onn playback is pending."
+    "label": "Experimental \u00b7 FOX LOCAL Philadelphia",
+    "description": "Philadelphia news feed confirmed. Native audio check decoded 70 s with a 7.5 s progress gap. Two resampled tests failed. Prior iPhone playback reported. Onn untested."
   },
   {
     "channel": "tlc",
