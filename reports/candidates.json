@@ -490,6 +490,50 @@
       "stage": "held",
       "result": "HTTP 404",
       "revisit": "Material endpoint or access change only."
+    },
+    {
+      "channel": "foxnewschannel",
+      "provider": "tvsen6.aynaott.com",
+      "source": "https://github.com/MohammadKobirShah/AynaOTT-M3U/blob/7cce8ff32f71075f96e42c37b7e3199e220824a2/output/aynaott_live.m3u",
+      "source_revision": "7cce8ff32f71075f96e42c37b7e3199e220824a2",
+      "fingerprint": "06107880a402754259e4d15ed05e5ad57f86a1eba20f89a006aa303832125962",
+      "tested_on": "2026-12-20",
+      "stage": "access screening",
+      "result": "Exact endpoint marked [PAID] in source. Copies omit this label. No media request.",
+      "revisit": "Documented public or authorized direct access for this URL."
+    },
+    {
+      "channel": "msnow",
+      "provider": "tvsen6.aynaott.com",
+      "source": "https://github.com/MohammadKobirShah/AynaOTT-M3U/blob/7cce8ff32f71075f96e42c37b7e3199e220824a2/output/aynaott_live.m3u",
+      "source_revision": "7cce8ff32f71075f96e42c37b7e3199e220824a2",
+      "fingerprint": "010822ffd12540c7ce1e4e39a6f7ee2e8ab622999f98b38d3e995d37846fbbff",
+      "tested_on": "2026-12-20",
+      "stage": "access screening",
+      "result": "Exact endpoint marked [PAID] in source. Copies omit this label. No media request.",
+      "revisit": "Documented public or authorized direct access for this URL."
+    },
+    {
+      "channel": "tlc",
+      "provider": "tvsen6.aynaott.com",
+      "source": "https://github.com/MohammadKobirShah/AynaOTT-M3U/blob/7cce8ff32f71075f96e42c37b7e3199e220824a2/output/aynaott_live.m3u",
+      "source_revision": "7cce8ff32f71075f96e42c37b7e3199e220824a2",
+      "fingerprint": "f6d2063f6c77e3c9ca06bc63dc87d1f067accc1752e10a819e74aa4663d78181",
+      "tested_on": "2026-12-20",
+      "stage": "access screening",
+      "result": "Exact endpoint marked [PAID] in source. Copies omit this label. No media request.",
+      "revisit": "Documented public or authorized direct access for this URL."
+    },
+    {
+      "channel": "travelchannel",
+      "provider": "tvsen6.aynaott.com",
+      "source": "https://github.com/MohammadKobirShah/AynaOTT-M3U/blob/7cce8ff32f71075f96e42c37b7e3199e220824a2/output/aynaott_live.m3u",
+      "source_revision": "7cce8ff32f71075f96e42c37b7e3199e220824a2",
+      "fingerprint": "e35472131ecb041e3785e41f553b3d87fd6f20c7ab25550ed38c31cbcc0a28e5",
+      "tested_on": "2026-12-20",
+      "stage": "access screening",
+      "result": "Exact endpoint marked [PAID] in source. Copies omit this label. No media request.",
+      "revisit": "Documented public or authorized direct access for this URL."
     }
   ],
   "controls_2026_12_16": [
@@ -622,5 +666,29 @@
       "comedycentral"
     ],
     "scope": "Standard monitor thresholds only. CNN timed out twice and froze once. TNT froze three times. Other passing channels in each job. No device or edition conclusions."
+  },
+  "monitor_2026_12_20": {
+    "deep_runs": [
+      50585369771,
+      50626241003,
+      50684224460
+    ],
+    "passed_base_channels": [
+      8,
+      7,
+      6
+    ],
+    "checked_base_channels": 14,
+    "failed_all_three": [
+      "history",
+      "nationalgeographic",
+      "investigationdiscovery",
+      "tnt",
+      "cnn"
+    ],
+    "shared_host": "212.5.144.156",
+    "observations": "Five single-source channels timed out in the first deep run and returned 403 in both later deep runs. All eight links from this host returned 403 in the latest deep run. Food Network, Discovery and Disney retained working primaries.",
+    "controls": "Light checks 50600982025 and 50638659575 reached all 14 channels. Light check 50673834217 lost the five above. Local Discovery primary and backup both returned Envoy 503 while KYW playlist and segment passed. Discovery primary decoded 65 s in run 50684224460. No device conclusions.",
+    "revisit": "Seek independent replacements. Do not infer permanent outage from runner data."
   }
 }
