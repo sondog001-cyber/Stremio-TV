@@ -7,7 +7,7 @@ from sample import assemble
 
 BASE = "https://sondog001-cyber.github.io/Stremio-TV/"
 CAT = "catalog/tv/channels"
-VERSION = "2.0.0-alpha.9"
+VERSION = "2.0.0-alpha.10"
 
 
 def render():
@@ -26,7 +26,12 @@ def render():
                     description=original["genres"][0]+" · Live TV · 2.0 alpha")
         rows.append(meta)
         streams = []
-        for j,stream in enumerate(source["stream/tv/"+old+".json"]["streams"]):
+        # Apply the reviewed order only to options that survived the URL exclusions.
+        options = source["stream/tv/"+old+".json"]["streams"]
+        preferred = release["urls"].get(release.get("preferred_urls", {}).get(key))
+        if preferred:
+            options = sorted(options, key=lambda item: item["url"] != preferred)
+        for j,stream in enumerate(options):
             quality = stream["name"].split(" · ")[-1]
             streams.append(dict(name=("Backup" if j else "Primary")+" · "+quality,
                                 description=meta["name"],url=stream["url"]))

@@ -35,5 +35,9 @@
     "817ab6729240dffd7a9bca256370fcfeb5df75b3d5934bb3cd3483ce8be8746f": "https://nn-nextg.originein.in/nntv/national/master_nnna_nextg.m3u8",
     "471b797e71f205ab5d3d36cd788fe6a3171c767fa3bbb01fc1efe26671cc4486": "http://185.227.34.179:8080/disney-channel-hd/index.m3u8",
     "1aaeeb33d7d68de5ff8c39c0b81ea64fed5812c5f9ed44f5261786aec501c342": "http://212.5.144.156/disney/index.m3u8"
+  },
+  "preferred_urls": {
+    "foodnetwork": "475ada5aeaca43cc2fbc09115671a76480523516c482096aa7698744f921e165",
+    "discoverychannel": "ca98bd019307af2d0b101b349e899df67926536641ea383b36a124101ad7cb03"
   }
 }

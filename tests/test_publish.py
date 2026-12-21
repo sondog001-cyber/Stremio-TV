@@ -7,6 +7,17 @@ from build import read
 
 
 class HostedAlpha(unittest.TestCase):
+    def test_preferred_stream_order(self):
+        from publish import render
+        release = read("alpha")
+        files = render()
+        for channel, fingerprint in release["preferred_urls"].items():
+            route = "stream/tv/" + release["channels"][channel]
+            choices = files[route]["streams"]
+            self.assertEqual(choices[0]["url"], release["urls"][fingerprint])
+            self.assertTrue(choices[0]["name"].startswith("Primary"))
+            self.assertTrue(all(s["name"].startswith("Backup") for s in choices[1:]))
+
     def test_routes(self):
         with TemporaryDirectory() as temp:
             root=Path(temp)

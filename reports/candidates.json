@@ -690,5 +690,39 @@
     "observations": "Five single-source channels timed out in the first deep run and returned 403 in both later deep runs. All eight links from this host returned 403 in the latest deep run. Food Network, Discovery and Disney retained working primaries.",
     "controls": "Light checks 50600982025 and 50638659575 reached all 14 channels. Light check 50673834217 lost the five above. Local Discovery primary and backup both returned Envoy 503 while KYW playlist and segment passed. Discovery primary decoded 65 s in run 50684224460. No device conclusions.",
     "revisit": "Seek independent replacements. Do not infer permanent outage from runner data."
+  },
+  "monitor_2026_12_21": {
+    "source_revision": "c9ae5143363a27aa78316399f13d6d7d6a123f96",
+    "runs": [
+      50738848290,
+      50765886115,
+      50838331053,
+      50884859640
+    ],
+    "deep_runs": [
+      50738848290,
+      50838331053
+    ],
+    "passed_base_channels": [
+      10,
+      11,
+      4,
+      11
+    ],
+    "checked_base_channels": 14,
+    "previous_primaries": {
+      "foodnetwork": "0ff33b134c68e11b07c70d3b09ddb4ceff22c873eb55d88986785ba21b2ab505",
+      "discoverychannel": "08d359f04b608ea100d55a839e8c805f87a84511a87933d8d0bc5686588a9486",
+      "animalplanet": "b646d593cf862593a530c5d1952ccf7d49d06876a7d868f297ebf959d42724f1",
+      "comedycentral": "090a24f06dda9f8605cf4f8545a7df1d6d5d063e0b17f55a54195b3079ef6d63",
+      "paramountnetwork": "dad767d07174a2b21f23434b87d9833ef2198f725904de67bf6c11cff4eeb41c"
+    },
+    "preferred_urls": {
+      "foodnetwork": "475ada5aeaca43cc2fbc09115671a76480523516c482096aa7698744f921e165",
+      "discoverychannel": "ca98bd019307af2d0b101b349e899df67926536641ea383b36a124101ad7cb03"
+    },
+    "observations": "Discovery and Animal Planet returned 404 four times. Food Network passed then returned 404 twice and timed out. Paramount Network and Comedy Central had no passing check. Both preferred links passed 65 s then a segment check, returned 403, then passed a segment check. Retain both choices due to intermittent shared-host failures.",
+    "controls": "Local Envoy returned 503 for both Discovery and Food Network options and Animal Planet. KYW passed a segment check. No viewer outage inferred.",
+    "revisit": "Seek independent backups, especially Animal Planet. Reassess ordering if sustained results reverse. No device or verification changes."
   }
 }
