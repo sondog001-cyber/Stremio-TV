@@ -1,0 +1,26 @@
+[
+  {
+    "channel": "hgtv",
+    "provider": "www.youtube-nocookie.com",
+    "build": "local",
+    "at": "2026-12-14T15:34:01.720959+00:00",
+    "deep": true,
+    "fingerprint": "0df55bf0ff3e3de5840714c0edd574911e98c97e284aae98bf64db8c5fdfad20",
+    "ok": false,
+    "error": "non-HLS response",
+    "http": null,
+    "status": "Failed"
+  },
+  {
+    "channel": "wpvi",
+    "provider": "www.youtube-nocookie.com",
+    "build": "local",
+    "at": "2026-12-14T15:34:01.721836+00:00",
+    "deep": true,
+    "fingerprint": "d3d1eb830176655cb147046a51867083b926e8ab6acca7ee4a6c44e9331218b7",
+    "ok": false,
+    "error": "non-HLS response",
+    "http": null,
+    "status": "Failed"
+  }
+]
